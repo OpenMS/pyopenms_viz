@@ -669,6 +669,30 @@ class MobilogramPlot(ChromatogramPlot, ABC):
         self._modify_y_range((0, self.data[self.y].max()), (0, 0.1))
 
 
+_ION_COLOR_MAP = {
+    "a": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.PURPLE],
+    "b": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.BLUE],
+    "c": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.LIGHTBLUE],
+    "x": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.YELLOW],
+    "y": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.RED],
+    "z": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.ORANGE],
+}
+_ION_ANNOTATION_RE = re.compile(r"^[abcxyz][0-9]*(?:\^[0-9]*)?[+-]*$")
+
+
+def _ion_color(ion: object) -> str:
+    """Return the fragment color for an ion label, or dark gray when it is not one.
+
+    OpenMS writes singly charged ions without a sign (``b3``) and multi-charged ions
+    with repeated signs (``b8++``), so accept zero or more charge signs after an
+    optional ``^n`` charge marker.
+    """
+    if isinstance(ion, str) and ion and ion[0] in _ION_COLOR_MAP:
+        if ion == ion[0] or _ION_ANNOTATION_RE.fullmatch(ion):
+            return _ION_COLOR_MAP[ion[0]]
+    return ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.DARKGRAY]
+
+
 class SpectrumPlot(BaseMSPlot, ABC):
     @property
     def _kind(self):
@@ -1062,39 +1086,8 @@ class SpectrumPlot(BaseMSPlot, ABC):
         )
 
     def _get_ion_color_annotation(self, ion_annotations: str) -> str:
-        """Retrieve the color associated with a specific ion annotation from a predefined colormap."""
-        colormap = {
-            "a": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.PURPLE],
-            "b": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.BLUE],
-            "c": ColorGenerator.color_blind_friendly_map[
-                ColorGenerator.Colors.LIGHTBLUE
-            ],
-            "x": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.YELLOW],
-            "y": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.RED],
-            "z": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.ORANGE],
-        }
-
-        def get_ion_color(ion):
-            if isinstance(ion, str):
-                for key in colormap.keys():
-                    # Exact matches
-                    if ion == key:
-                        return colormap[key]
-                    # Fragment ions via regex
-                    ## Check if ion format is a1+, a1-, etc. or if it's a1^1, a1^2, etc.
-                    if re.search(r"^[abcxyz]{1}[0-9]*[+-]$", ion):
-                        x = re.search(r"^[abcxyz]{1}[0-9]*[+-]$", ion)
-                    elif re.search(r"^[abcxyz]{1}[0-9]*\^[0-9]*$", ion):
-                        x = re.search(r"^[abcxyz]{1}[0-9]*\^[0-9]*$", ion)
-                    else:
-                        x = None
-                    if x:
-                        return colormap[ion[0]]
-            return ColorGenerator.color_blind_friendly_map[
-                ColorGenerator.Colors.DARKGRAY
-            ]
-
-        return [get_ion_color(ion) for ion in ion_annotations]
+        """Retrieve the color associated with each ion annotation from the colormap."""
+        return [_ion_color(ion) for ion in ion_annotations]
 
     def to_line(self, x, y):
         x = repeat(x, 3)
