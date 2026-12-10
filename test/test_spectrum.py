@@ -152,3 +152,39 @@ def test_plot_spectrum_empty_data():
             y='intensity',
             backend='ms_matplotlib'  # Add backend
         )
+
+
+def test_plotly_mirror_ref_suffix_only_in_legend():
+    """The " (ref)" legend suffix must not leak into ion labels or ion colours (#218)."""
+    if pd.options.plotting.backend != "ms_plotly":
+        pytest.skip("plotly-only behaviour")
+
+    df = pd.DataFrame(
+        {
+            "mz": [300.0, 400.0, 500.0, 600.0],
+            "intensity": [100, 60, 40, 20],
+            "ion": ["b3^1", "y3^1", "b8^2", "y11^2"],
+        }
+    )
+    ref = df.copy()
+    fig = df.plot(
+        kind="spectrum",
+        x="mz",
+        y="intensity",
+        by="ion",
+        ion_annotation="ion",
+        reference_spectrum=ref,
+        mirror_spectrum=True,
+        show_plot=False,
+    )
+
+    colors = {t.name: t.line.color for t in fig.data if t.name}
+    for ion in df["ion"]:
+        # reference traces keep the suffix in the legend ...
+        assert f"{ion} (ref)" in colors
+        # ... and are coloured like the same ion in the top spectrum
+        assert colors[f"{ion} (ref)"] == colors[ion]
+    assert "#555555" not in colors.values()
+
+    assert not any("(ref)" in a.text for a in fig.layout.annotations)
+    pd.testing.assert_frame_equal(ref, df)
