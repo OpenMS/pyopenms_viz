@@ -39,17 +39,13 @@ charset-normalizer==3.4.4
 comm==0.2.3
     # via ipykernel
 contourpy==1.3.2
-    # via
-    #   bokeh
-    #   matplotlib
+    # via matplotlib
 cssselect2==0.8.0
     # via cairosvg
 cycler==0.12.1
     # via matplotlib
 debugpy==1.8.22
     # via ipykernel
-decorator==5.3.1
-    # via ipython
 defusedxml==0.7.1
     # via
     #   cairosvg
@@ -108,6 +104,8 @@ jupyterlab-pygments==0.3.0
     # via nbconvert
 kiwisolver==1.5.0
     # via matplotlib
+lxml==6.2.1
+    # via psims
 markupsafe==3.0.3
     # via
     #   jinja2
@@ -135,7 +133,7 @@ nbformat==5.11.1
     #   nbsphinx
 nbsphinx==0.9.8
     # via pyopenms_viz (pyproject.toml)
-nest-asyncio==1.6.0
+nest-asyncio2==1.7.4
     # via ipykernel
 numpy==2.5.4
     # via
@@ -143,6 +141,7 @@ numpy==2.5.4
     #   contourpy
     #   matplotlib
     #   pandas
+    #   psims
     #   pymzml
     #   rdkit
 packaging==25.0
@@ -155,9 +154,7 @@ packaging==25.0
     #   pytest
     #   sphinx
 pandas==2.3.3
-    # via
-    #   bokeh
-    #   pyopenms_viz (pyproject.toml)
+    # via pyopenms_viz (pyproject.toml)
 pandocfilters==1.5.1
     # via nbconvert
 parso==0.8.7
@@ -179,8 +176,10 @@ pluggy==1.7.0
     # via pytest
 prompt-toolkit==3.0.53
     # via ipython
+psims==1.4.0
+    # via pyopenms_viz (pyproject.toml)
 psutil==7.2.2
-    # via ipykernel
+    # via ipython
 ptyprocess==0.7.0
     # via pexpect
 pure-eval==0.2.3
@@ -219,7 +218,7 @@ pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
-rdkit==2026.9.2
+rdkit==2026.9.3
     # via pyopenms_viz (pyproject.toml)
 referencing==0.37.0
     # via
@@ -236,7 +235,9 @@ rpds-py==0.30.0
     #   jsonschema
     #   referencing
 six==1.17.0
-    # via python-dateutil
+    # via
+    #   psims
+    #   python-dateutil
 snowballstemmer==3.0.1
     # via sphinx
 soupsieve==2.8.3
@@ -264,6 +265,8 @@ sphinxcontrib-qthelp==2.0.0
     # via sphinx
 sphinxcontrib-serializinghtml==2.0.0
     # via sphinx
+sqlalchemy==2.1.10
+    # via psims
 stack-data==0.6.3
     # via ipython
 syrupy==6.1.1
@@ -292,8 +295,10 @@ traitlets==5.16.1
 typing-extensions==4.15.0
     # via
     #   beautifulsoup4
+    #   jupyter-client
     #   pydata-sphinx-theme
     #   referencing
+    #   sqlalchemy
 tzdata==2025.3
     # via pandas
 urllib3==2.6.3
