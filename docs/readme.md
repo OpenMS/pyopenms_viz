@@ -2,10 +2,11 @@
 
 ## Building Docs Locally
 
-1. Create a new conda environment based on the docs_env.yml file
-	`conda env create -f docs_env.yml`
+1. Install pandoc (e.g. `sudo apt install pandoc` or `conda install -c conda-forge pandoc`).
 
-	This environment contains requirements.txt jupyter-lab pandoc, cairo_svg and rdkit
+2. From the repository root, install the pinned docs requirements and pyopenms_viz itself
+	`pip install -r requirements.txt`
+	`pip install .`
 
-2. Build docs with sphinx-build
+3. Build docs with sphinx-build
 	`sphinx-build -b html ./ ./_build` ensure this is executed in the docs folder
