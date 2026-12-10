@@ -152,3 +152,38 @@ def test_plot_spectrum_empty_data():
             y='intensity',
             backend='ms_matplotlib'  # Add backend
         )
+
+
+def test_mirror_spectrum_hover_matches_peaks_when_unsorted():
+    """Hover data of the reference spectrum must belong to the peak it is drawn on,
+    even when the rows are not sorted by the colour/group column (#218)."""
+    if pd.options.plotting.backend != "ms_plotly":
+        pytest.skip("hover data is only checked for the plotly backend")
+
+    exp = pd.DataFrame(
+        {
+            "mz": [300.0, 400.0, 500.0, 600.0],
+            "intensity": [100, 60, 40, 20],
+            "ion": ["b3+", "y3+", "b8++", "y11++"],
+            "color": ["#4575B4", "#D73027", "#4575B4", "#D73027"],
+        }
+    )
+    ref = exp.copy()
+    ref["intensity"] = [50, 100, 30, 70]
+
+    fig = exp.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        reference_spectrum=ref,
+        mirror_spectrum=True,
+        ion_annotation="ion",
+        peak_color="color",
+        show_plot=False,
+    )
+
+    for trace in fig.data:
+        if trace.customdata is None:
+            continue
+        for x, hover in zip(trace.x, trace.customdata):
+            assert hover[0] == x
