@@ -1145,13 +1145,10 @@ class SpectrumPlot(BaseMSPlot, ABC):
             y: The column name for y-axis (intensity).
 
         Returns:
-            Tuple of (tooltips, custom_hover_data) for the spectrum.
+            Tuple of (tooltips, custom_hover_data) for the spectrum. Rows of
+            custom_hover_data follow the row order of ``spectrum``; do not group
+            them here, convert_for_line_plots reorders them by group.
         """
-
-        # Need to group data in correct order for tooltips
-        if self.by is not None:
-            grouped = spectrum.groupby(self.by, sort=False)
-            spectrum = concat([group for _, group in grouped], ignore_index=True)
 
         # Hover tooltips with m/z, intensity and optional information
         entries = {"m/z": x, "intensity": y}
