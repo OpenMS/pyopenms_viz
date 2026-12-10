@@ -323,7 +323,10 @@ class MATPLOTLIBLinePlot(MATPLOTLIBPlot, LinePlot):
             )
 
         else:
-            for group, df in self.data.groupby(self.by, sort=True):
+            # sort=False draws groups in order of first appearance, the order
+            # colours are generated in (and the order the plotly and bokeh
+            # line plots use)
+            for group, df in self.data.groupby(self.by, sort=False):
                 (line,) = self.ax.plot(
                     df[self.x], df[self.y], color=self.current_color, **kwargs
                 )

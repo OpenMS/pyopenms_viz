@@ -6,6 +6,7 @@ test/test_spectrum
 import pytest
 import pandas as pd
 import pyopenms_viz as oms_viz
+from pyopenms_viz._misc import ColorGenerator
 
 @pytest.mark.parametrize(
     "kwargs",
@@ -116,6 +117,37 @@ def test_spectrum_with_annotations(spectrum_data, snapshot, kwargs):
         fig.tight_layout()
 
     assert snapshot == out
+
+
+@pytest.mark.parametrize("ions", [["y3+", "b3+"], ["b3+", "y3+"]])
+def test_spectrum_peak_colors_match_ions(ions):
+    """Each peak keeps its ion's colour whatever order the rows are in (#217)."""
+    if pd.options.plotting.backend != "ms_matplotlib":
+        pytest.skip("reads peak colours from matplotlib lines")
+
+    colors = ColorGenerator.color_blind_friendly_map
+    ion_colors = {
+        "b3+": colors[ColorGenerator.Colors.BLUE],
+        "y3+": colors[ColorGenerator.Colors.RED],
+    }
+    intensities = [100, 80]
+    data = pd.DataFrame({"mz": [300.1, 400.2], "intensity": intensities, "ion": ions})
+
+    ax = data.plot(
+        x="mz", y="intensity", kind="spectrum", ion_annotation="ion", show_plot=False
+    )
+
+    # Each ion is drawn as one line whose highest point is its peak;
+    # the x-axis line stays at 0.
+    drawn = {
+        max(line.get_ydata()): line.get_color()
+        for line in ax.get_lines()
+        if max(line.get_ydata()) > 0
+    }
+    assert drawn == {
+        intensity: ion_colors[ion] for ion, intensity in zip(ions, intensities)
+    }
+
 
 # New tests for plot_spectrum function
 def test_plot_spectrum_basic(spectrum_data):
