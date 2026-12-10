@@ -152,3 +152,54 @@ def test_plot_spectrum_empty_data():
             y='intensity',
             backend='ms_matplotlib'  # Add backend
         )
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        dict(peak_color="color", ion_annotation="ion"),
+        dict(by="ion"),
+    ],
+)
+def test_plotly_mirror_hover_matches_peaks(kwargs):
+    """Hover data of the mirrored reference spectrum must belong to the hovered peak (#218)."""
+    if pd.options.plotting.backend != "ms_plotly":
+        pytest.skip("plotly-only behaviour")
+
+    # groups are interleaved, so grouping the rows changes their order
+    exp = pd.DataFrame(
+        {
+            "mz": [300.0, 400.0, 500.0, 600.0],
+            "intensity": [100, 60, 40, 20],
+            "ion": ["b3^1", "y3^1", "b8^2", "y11^2"],
+            "color": ["#4575B4", "#D73027", "#4575B4", "#D73027"],
+        }
+    )
+    ref = exp.copy()
+    ref["intensity"] = [50, 100, 30, 70]
+    fig = exp.plot(
+        kind="spectrum",
+        x="mz",
+        y="intensity",
+        reference_spectrum=ref,
+        mirror_spectrum=True,
+        show_plot=False,
+        **kwargs,
+    )
+
+    expected = {
+        sign * row.intensity: (row.mz, row.ion)
+        for df, sign in ((exp, 1), (ref, -1))
+        for row in df.itertuples()
+    }
+    traces = [t for t in fig.data if t.customdata is not None]
+    assert any(min(t.y) < 0 for t in traces)  # reference traces are checked too
+    for trace in traces:
+        for x, y, hover in zip(trace.x, trace.y, trace.customdata):
+            if y in (None, 0):
+                continue
+            # the hovered peak's own m/z and intensity ...
+            assert (hover[0], hover[1]) == (x, y)
+            # ... and its own ion, when the ion is in the tooltip
+            if "ion_annotation" in kwargs:
+                assert expected[y] == (x, hover[2])
