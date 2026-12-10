@@ -4,21 +4,30 @@ pyopenms_viz/constants
 """
 
 import os
-from PIL import Image
 
 
 PYOPENMS_VIZ_DIRNAME = os.path.dirname(__file__)
 
 ######################
 ## Icons
-PEAK_BOUNDARY_ICON = Image.open(
-    os.path.normpath(os.path.join(PYOPENMS_VIZ_DIRNAME, "assets/img/peak_boundary.png"))
-)
-FEATURE_BOUNDARY_ICON = Image.open(
-    os.path.normpath(
-        os.path.join(PYOPENMS_VIZ_DIRNAME, "assets/img/feature_boundary.png")
-    )
-)
+# Opened on first access only (they need Pillow, which only the bokeh backend
+# uses), so importing pyopenms_viz does not require Pillow.
+_ICON_FILES = {
+    "PEAK_BOUNDARY_ICON": "assets/img/peak_boundary.png",
+    "FEATURE_BOUNDARY_ICON": "assets/img/feature_boundary.png",
+}
+
+
+def __getattr__(name):
+    if name in _ICON_FILES:
+        from PIL import Image
+
+        icon = Image.open(
+            os.path.normpath(os.path.join(PYOPENMS_VIZ_DIRNAME, _ICON_FILES[name]))
+        )
+        globals()[name] = icon  # cache, later lookups skip __getattr__
+        return icon
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 ######################
