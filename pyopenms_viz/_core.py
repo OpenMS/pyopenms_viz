@@ -1122,8 +1122,11 @@ class SpectrumPlot(BaseMSPlot, ABC):
         else:
             dfs = []
             hover_data_list = []
-            # Track the original indices for each group to reorder hover data
-            for name, df in data.groupby(self.by, sort=False):
+            # Track the original indices for each group to reorder hover data.
+            # sort=True puts the groups in sorted order, the order the matplotlib
+            # line renderer draws them in, so the peak colours generated from
+            # this data line up with their groups in every backend.
+            for name, df in data.groupby(self.by, sort=True):
                 x_data, y_data = self.to_line(df[x], df[y])
                 dfs.append(DataFrame({x: x_data, y: y_data, self.by: name}))
                 if custom_hover_data is not None:
