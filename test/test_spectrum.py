@@ -154,7 +154,10 @@ def test_plot_spectrum_empty_data():
         )
 
 
-def test_mirror_spectrum_hover_matches_peaks_when_unsorted():
+@pytest.mark.parametrize(
+    "group_kwargs", [{"peak_color": "color"}, {"by": "color"}], ids=["peak_color", "by"]
+)
+def test_mirror_spectrum_hover_matches_peaks_when_unsorted(group_kwargs):
     """Hover data of the reference spectrum must belong to the peak it is drawn on,
     even when the rows are not sorted by the colour/group column (#218)."""
     if pd.options.plotting.backend != "ms_plotly":
@@ -178,12 +181,19 @@ def test_mirror_spectrum_hover_matches_peaks_when_unsorted():
         reference_spectrum=ref,
         mirror_spectrum=True,
         ion_annotation="ion",
-        peak_color="color",
         show_plot=False,
+        **group_kwargs,
     )
 
+    checked_reference = False
     for trace in fig.data:
         if trace.customdata is None:
             continue
-        for x, hover in zip(trace.x, trace.customdata):
+        for x, y, hover in zip(trace.x, trace.y, trace.customdata):
+            if y is None or x is None:
+                continue
             assert hover[0] == x
+            if y != 0:  # the other point of each peak line sits on the baseline
+                assert hover[1] == y
+                checked_reference = checked_reference or y < 0
+    assert checked_reference, "no reference peaks were checked"
