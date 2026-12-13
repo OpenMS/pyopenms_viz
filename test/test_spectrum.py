@@ -248,7 +248,9 @@ def test_plot_spectrum_empty_data():
 
 
 @pytest.mark.parametrize(
-    "group_kwargs", [{"peak_color": "color"}, {"by": "color"}], ids=["peak_color", "by"]
+    "group_kwargs",
+    [{"peak_color": "color", "ion_annotation": "ion"}, {"by": "color"}],
+    ids=["peak_color", "by"],
 )
 def test_mirror_spectrum_hover_matches_peaks_when_unsorted(group_kwargs):
     """Hover data of the reference spectrum must belong to the peak it is drawn on,
@@ -273,7 +275,6 @@ def test_mirror_spectrum_hover_matches_peaks_when_unsorted(group_kwargs):
         kind="spectrum",
         reference_spectrum=ref,
         mirror_spectrum=True,
-        ion_annotation="ion",
         show_plot=False,
         **group_kwargs,
     )
