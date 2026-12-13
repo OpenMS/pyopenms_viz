@@ -6,6 +6,7 @@ test/test_spectrum
 import pytest
 import pandas as pd
 import pyopenms_viz as oms_viz
+from pyopenms_viz._misc import ColorGenerator
 
 @pytest.mark.parametrize(
     "kwargs",
@@ -116,6 +117,98 @@ def test_spectrum_with_annotations(spectrum_data, snapshot, kwargs):
         fig.tight_layout()
 
     assert snapshot == out
+
+
+ION_COLORS = {
+    "b3+": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.BLUE],
+    "y3+": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.RED],
+}
+
+
+def _peak_colors(ax):
+    """Map each drawn peak's height to its colour in a matplotlib spectrum.
+
+    Each ion is drawn as one line whose tallest point is its peak (negative for
+    mirror peaks); the x-axis line stays at 0.
+    """
+    drawn = {}
+    for line in ax.get_lines():
+        top = max(line.get_ydata(), key=abs)
+        if top != 0:
+            drawn[top] = line.get_color()
+    return drawn
+
+
+@pytest.mark.parametrize("ions", [["y3+", "b3+"], ["b3+", "y3+"]])
+def test_spectrum_peak_colors_match_ions(ions):
+    """Each peak keeps its ion's colour whatever order the rows are in (#217)."""
+    if pd.options.plotting.backend != "ms_matplotlib":
+        pytest.skip("reads peak colours from matplotlib lines")
+
+    intensities = [100, 80]
+    data = pd.DataFrame({"mz": [300.1, 400.2], "intensity": intensities, "ion": ions})
+
+    ax = data.plot(
+        x="mz", y="intensity", kind="spectrum", ion_annotation="ion", show_plot=False
+    )
+
+    assert _peak_colors(ax) == {
+        intensity: ION_COLORS[ion] for ion, intensity in zip(ions, intensities)
+    }
+
+
+@pytest.mark.parametrize("ref_ions", [["y3+", "b3+"], ["b3+", "y3+"]])
+def test_mirror_spectrum_peak_colors_match_ions(ref_ions):
+    """Reference peaks in a mirror plot keep their ion's colour too."""
+    if pd.options.plotting.backend != "ms_matplotlib":
+        pytest.skip("reads peak colours from matplotlib lines")
+
+    data = pd.DataFrame(
+        {"mz": [300.1, 400.2], "intensity": [100, 80], "ion": ["b3+", "y3+"]}
+    )
+    reference = pd.DataFrame(
+        {"mz": [310.1, 410.2], "intensity": [90, 70], "ion": ref_ions}
+    )
+
+    ax = data.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        by="ion",
+        ion_annotation="ion",
+        mirror_spectrum=True,
+        reference_spectrum=reference,
+        show_plot=False,
+    )
+
+    # Mirror peaks are drawn downwards, so their heights are negative
+    assert _peak_colors(ax) == {
+        100: ION_COLORS["b3+"],
+        80: ION_COLORS["y3+"],
+        -90: ION_COLORS[ref_ions[0]],
+        -70: ION_COLORS[ref_ions[1]],
+    }
+
+
+def test_spectrum_peak_colors_match_categorical_ions():
+    """A categorical ion column whose categories are not in text order keeps its colours."""
+    if pd.options.plotting.backend != "ms_matplotlib":
+        pytest.skip("reads peak colours from matplotlib lines")
+
+    data = pd.DataFrame(
+        {
+            "mz": [300.1, 400.2],
+            "intensity": [100, 80],
+            "ion": pd.Categorical(["b3+", "y3+"], categories=["y3+", "b3+"]),
+        }
+    )
+
+    ax = data.plot(
+        x="mz", y="intensity", kind="spectrum", ion_annotation="ion", show_plot=False
+    )
+
+    assert _peak_colors(ax) == {100: ION_COLORS["b3+"], 80: ION_COLORS["y3+"]}
+
 
 # New tests for plot_spectrum function
 def test_plot_spectrum_basic(spectrum_data):

@@ -828,8 +828,6 @@ class SpectrumPlot(BaseMSPlot, ABC):
             # Set intensity to negative values
             reference_spectrum[self.y] = reference_spectrum[self.y] * -1
 
-            color_mirror = self._get_colors(reference_spectrum, kind="peak")
-
             _, reference_custom_hover_data = self.get_spectrum_tooltip_data(
                 reference_spectrum, self.x, self.y
             )
@@ -838,6 +836,10 @@ class SpectrumPlot(BaseMSPlot, ABC):
                     reference_spectrum, self.x, self.y, reference_custom_hover_data
                 )
             )
+
+            # Like the main spectrum, take colours from the converted data so
+            # they follow the order its groups are drawn in
+            color_mirror = self._get_colors(reference_spectrum, kind="peak")
 
             mirrorSpectrumPlot = self.get_line_renderer(
                 data=reference_spectrum, color=color_mirror, config=self._config
@@ -1122,8 +1124,15 @@ class SpectrumPlot(BaseMSPlot, ABC):
         else:
             dfs = []
             hover_data_list = []
-            # Track the original indices for each group to reorder hover data
-            for name, df in data.groupby(self.by, sort=False):
+            # Group on the same text values the line renderers use (BasePlot
+            # turns the by column into strings) and sort them, which is the
+            # order the matplotlib line renderer draws groups in. The peak
+            # colours are generated from this data, so they then line up with
+            # their groups in every backend, also for categorical or numeric
+            # columns, whose own sort order can differ from the text order.
+            data[self.by] = data[self.by].astype(pd.StringDtype())
+            # Track the original indices for each group to reorder hover data.
+            for name, df in data.groupby(self.by, sort=True):
                 x_data, y_data = self.to_line(df[x], df[y])
                 dfs.append(DataFrame({x: x_data, y: y_data, self.by: name}))
                 if custom_hover_data is not None:
