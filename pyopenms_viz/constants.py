@@ -5,6 +5,15 @@ pyopenms_viz/constants
 
 import os
 
+# Lists the icons explicitly: they are loaded lazily, so a star import would
+# not pick them up otherwise
+__all__ = [
+    "PYOPENMS_VIZ_DIRNAME",
+    "PEAK_BOUNDARY_ICON",
+    "FEATURE_BOUNDARY_ICON",
+    "IS_SPHINX_BUILD",
+    "IS_NOTEBOOK",
+]
 
 PYOPENMS_VIZ_DIRNAME = os.path.dirname(__file__)
 

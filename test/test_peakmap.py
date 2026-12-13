@@ -53,6 +53,7 @@ def test_peakmap_mz_im(featureMap_data, snapshot):
 
 # New tests for plot_peakmap function
 def test_plot_peakmap_basic(featureMap_data):
+    pytest.importorskip("matplotlib")
     fig = oms_viz.plot_peakmap(
         featureMap_data, 
         x='mz', 
@@ -63,6 +64,7 @@ def test_plot_peakmap_basic(featureMap_data):
     assert fig is not None
 
 def test_plot_peakmap_missing_z(featureMap_data):
+    pytest.importorskip("matplotlib")
     with pytest.raises(TypeError):
         oms_viz.plot_peakmap(
             featureMap_data, 
@@ -82,6 +84,7 @@ def test_plot_peakmap_invalid_backend(featureMap_data):
         )
 
 def test_plot_peakmap_empty_data():
+    pytest.importorskip("matplotlib")
     with pytest.raises(ValueError):
         oms_viz.plot_peakmap(
             pd.DataFrame(), 

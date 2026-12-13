@@ -8,6 +8,9 @@ import base64
 import gzip
 import numpy as np
 import pytest
+
+pytest.importorskip("bokeh")
+pytest.importorskip("plotly")
 from pyopenms_viz.testing import BokehSnapshotExtension, PlotlySnapshotExtension
 
 bokeh_compare = BokehSnapshotExtension.compare_json
