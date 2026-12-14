@@ -1,6 +1,6 @@
 """
-Investigate Spctrum Binning ms_matplotlib
-=======================================
+Investigate Spectrum Binning ms_matplotlib
+==========================================
 
 Here we use a dummy spectrum example to investigate spectrum binning.
 """
