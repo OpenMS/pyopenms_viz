@@ -10,7 +10,7 @@ from typing import Any, List, Literal, Tuple
 
 import numpy as np
 import pandas as pd
-from numpy import log1p, mean, nan, repeat
+from numpy import expm1, log1p, mean, nan, repeat
 from pandas import Interval, concat, cut
 from pandas.core.dtypes.common import is_integer
 from pandas.core.dtypes.generic import ABCDataFrame
@@ -828,8 +828,6 @@ class SpectrumPlot(BaseMSPlot, ABC):
             # Set intensity to negative values
             reference_spectrum[self.y] = reference_spectrum[self.y] * -1
 
-            color_mirror = self._get_colors(reference_spectrum, kind="peak")
-
             _, reference_custom_hover_data = self.get_spectrum_tooltip_data(
                 reference_spectrum, self.x, self.y
             )
@@ -838,6 +836,10 @@ class SpectrumPlot(BaseMSPlot, ABC):
                     reference_spectrum, self.x, self.y, reference_custom_hover_data
                 )
             )
+
+            # Like the main spectrum, take colours from the converted data so
+            # they follow the order its groups are drawn in
+            color_mirror = self._get_colors(reference_spectrum, kind="peak")
 
             mirrorSpectrumPlot = self.get_line_renderer(
                 data=reference_spectrum, color=color_mirror, config=self._config
@@ -1122,8 +1124,15 @@ class SpectrumPlot(BaseMSPlot, ABC):
         else:
             dfs = []
             hover_data_list = []
-            # Track the original indices for each group to reorder hover data
-            for name, df in data.groupby(self.by, sort=False):
+            # Group on the same text values the line renderers use (BasePlot
+            # turns the by column into strings) and sort them, which is the
+            # order the matplotlib line renderer draws groups in. The peak
+            # colours are generated from this data, so they then line up with
+            # their groups in every backend, also for categorical or numeric
+            # columns, whose own sort order can differ from the text order.
+            data[self.by] = data[self.by].astype(pd.StringDtype())
+            # Track the original indices for each group to reorder hover data.
+            for name, df in data.groupby(self.by, sort=True):
                 x_data, y_data = self.to_line(df[x], df[y])
                 dfs.append(DataFrame({x: x_data, y: y_data, self.by: name}))
                 if custom_hover_data is not None:
@@ -1267,6 +1276,20 @@ class PeakMapPlot(BaseMSPlot, ABC):
         )
         return grouped
 
+    def _integrate_marginal_data(self, group_cols: List[str]) -> DataFrame:
+        """Add up the intensities along one axis for a marginal plot.
+
+        With z_log_scale, prepare_data stores log1p(intensity) in the z column so the
+        colours of the main plot spread out. The marginals should show the real
+        intensities, so undo the log before adding them up.
+        """
+        data = self.data
+        if self.z_log_scale:
+            # work on a copy so the main plot keeps its log-scaled values
+            data = data.copy()
+            data[self.z] = expm1(data[self.z])
+        return self._integrate_data_along_dim(data, group_cols, self.z)
+
     @abstractmethod
     def create_main_plot(self, canvas=None):
         pass
@@ -1287,7 +1310,7 @@ class PeakMapPlot(BaseMSPlot, ABC):
         if self.by is not None:
             group_cols.append(self.by)
 
-        x_data = self._integrate_data_along_dim(self.data, group_cols, self.z)
+        x_data = self._integrate_marginal_data(group_cols)
 
         if self.x_kind in ["chromatogram", "mobilogram"]:
             x_plot_obj = self.get_line_renderer(
@@ -1322,7 +1345,7 @@ class PeakMapPlot(BaseMSPlot, ABC):
         if self.by is not None:
             group_cols.append(self.by)
 
-        y_data = self._integrate_data_along_dim(self.data, group_cols, self.z)
+        y_data = self._integrate_marginal_data(group_cols)
 
         if self.y_kind in ["chromatogram", "mobilogram"]:
             y_plot_obj = self.get_line_renderer(
