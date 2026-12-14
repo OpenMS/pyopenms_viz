@@ -574,6 +574,15 @@
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pyopenms_viz._core.PeakMapPlot._integrate_marginal_data">
+<span class="sig-name descname"><span class="pre">_integrate_marginal_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_cols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="headerlink" href="#pyopenms_viz._core.PeakMapPlot._integrate_marginal_data" title="Link to this definition">#</a></dt>
+<dd><p>Add up the intensities along one axis for a marginal plot.</p>
+<p>With z_log_scale, prepare_data stores log1p(intensity) in the z column so the
+colours of the main plot spread out. The marginals should show the real
+intensities, so undo the log before adding them up.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="pyopenms_viz._core.PeakMapPlot._kind">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_kind</span></span><a class="headerlink" href="#pyopenms_viz._core.PeakMapPlot._kind" title="Link to this definition">#</a></dt>
@@ -653,6 +662,7 @@ ax = ax to plot the x_axis on (specific for matplotlib)</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot.__init__"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot.__init__()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot._add_box_boundaries"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot._add_box_boundaries()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot._integrate_marginal_data"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot._integrate_marginal_data()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot._kind"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot._kind</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot.create_x_axis_plot"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot.create_x_axis_plot()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._core.PeakMapPlot.known_columns"><code class="docutils literal notranslate"><span class="pre">PeakMapPlot.known_columns</span></code></a></li>
