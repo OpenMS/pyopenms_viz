@@ -661,7 +661,9 @@ Properly handles data types and only aggregates relevant columns</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tuple of (tooltips, custom_hover_data) for the spectrum.</p>
+<dd class="field-even"><p>Tuple of (tooltips, custom_hover_data) for the spectrum. The rows of
+custom_hover_data follow the row order of <code class="docutils literal notranslate"><span class="pre">spectrum</span></code>;
+<code class="docutils literal notranslate"><span class="pre">convert_for_line_plots</span></code> does the grouping by <code class="docutils literal notranslate"><span class="pre">by</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>

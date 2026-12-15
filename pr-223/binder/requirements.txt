@@ -170,7 +170,7 @@ pillow==12.1.1
     #   sphinx-gallery
 platformdirs==4.14.5
     # via jupyter-core
-plotly==7.1.0
+plotly==7.2.0
     # via pyopenms_viz (pyproject.toml)
 pluggy==1.7.0
     # via pytest
@@ -218,7 +218,7 @@ pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
-rdkit==2026.9.1
+rdkit==2026.9.3
     # via pyopenms_viz (pyproject.toml)
 referencing==0.37.0
     # via
