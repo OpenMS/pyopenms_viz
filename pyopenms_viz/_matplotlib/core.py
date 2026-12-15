@@ -662,7 +662,7 @@ class MATPLOTLIBPeakMapPlot(MATPLOTLIB_MSPlot, PeakMapPlot):
         if self.by is not None:
             group_cols.append(self.by)
 
-        y_data = self._integrate_data_along_dim(self.data, group_cols, self.z)
+        y_data = self._integrate_marginal_data(group_cols)
 
         if self.y_kind in ["chromatogram", "mobilogram"]:
             y_plot_obj = self.get_line_renderer(
