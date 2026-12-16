@@ -64,6 +64,7 @@ for i, run in enumerate(RUN_NAMES):
         xaxis_tick_font_size=12,
         yaxis_tick_font_size=12,
         canvas=axs[i],
+        show_plot=False,
         relative_intensity=True,
         annotation_data=current_bounds,
         xlabel="Retention Time (sec)",
@@ -73,4 +74,4 @@ for i, run in enumerate(RUN_NAMES):
     )
 
 fig.tight_layout()
-fig
+plt.show()
