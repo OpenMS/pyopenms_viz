@@ -135,7 +135,7 @@ nbsphinx==0.9.8
     # via pyopenms_viz (pyproject.toml)
 nest-asyncio2==1.7.4
     # via ipykernel
-numpy==2.5.4
+numpy==2.5.5
     # via
     #   bokeh
     #   contourpy
