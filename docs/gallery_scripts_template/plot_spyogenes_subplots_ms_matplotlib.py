@@ -43,8 +43,6 @@ RUN_NAMES = [
 
 fig, axs = plt.subplots(len(np.unique(chrom_df["run"])), 1, figsize=(10, 15))
 
-# plt.close ### required for running in jupyter notebook setting
-
 # For each run fill in the axs object with the corresponding chromatogram
 plot_list = []
 for i, run in enumerate(RUN_NAMES):
