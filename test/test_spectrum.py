@@ -212,6 +212,7 @@ def test_spectrum_peak_colors_match_categorical_ions():
 
 # New tests for plot_spectrum function
 def test_plot_spectrum_basic(spectrum_data):
+    pytest.importorskip("matplotlib")
     fig = oms_viz.plot_spectrum(
         spectrum_data, 
         x='mz', 
@@ -221,6 +222,7 @@ def test_plot_spectrum_basic(spectrum_data):
     assert fig is not None
 
 def test_plot_spectrum_missing_x(spectrum_data):
+    pytest.importorskip("matplotlib")
     with pytest.raises(TypeError):
         oms_viz.plot_spectrum(
             spectrum_data, 
@@ -238,6 +240,7 @@ def test_plot_spectrum_invalid_backend(spectrum_data):
         )
 
 def test_plot_spectrum_empty_data():
+    pytest.importorskip("matplotlib")
     with pytest.raises(ValueError):
         oms_viz.plot_spectrum(
             pd.DataFrame(), 
