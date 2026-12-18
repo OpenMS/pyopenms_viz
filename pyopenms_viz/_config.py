@@ -372,6 +372,7 @@ class SpectrumConfig(VLineConfig):
         sequence_annotation (str | None): Column for sequence annotations. Defaults to None.
         custom_annotation (str | None): Column for custom annotations. Defaults to None.
         annotation_color (str | None): Color for annotations. Defaults to None.
+        annotation_match_peak_color (bool): Color annotation text like its peak (from peak_color or ion_annotation) when annotation_color is not set. Defaults to False.
         aggregation_method (Literal["mean", "sum", "max"]): Method for aggregating data. Defaults to "max".
         xlabel (str): Label for the X-axis. Defaults to "mass-to-charge".
         ylabel (str): Label for the Y-axis. Defaults to "Intensity".
@@ -399,6 +400,7 @@ class SpectrumConfig(VLineConfig):
     sequence_annotation: str | None = None
     custom_annotation: str | None = None
     annotation_color: str | None = None
+    annotation_match_peak_color: bool = False
 
     aggregation_method: Literal["mean", "sum", "max"] = "max"
 
