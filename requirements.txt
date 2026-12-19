@@ -24,7 +24,7 @@ beautifulsoup4==4.14.3
     #   pydata-sphinx-theme
 bleach[css]==6.3.0
     # via nbconvert
-bokeh==3.10.1
+bokeh==3.10.2
     # via pyopenms_viz (pyproject.toml)
 cairocffi==1.7.1
     # via cairosvg
@@ -71,13 +71,13 @@ iniconfig==2.3.1
     # via pytest
 ipykernel==7.4.0
     # via pyopenms_viz (pyproject.toml)
-ipython==9.18.1
+ipython==9.19.1
     # via
     #   ipykernel
     #   pyopenms_viz (pyproject.toml)
-ipython-pygments-lexers==1.1.1
+ipython-pygments-lexers==1.2.0
     # via ipython
-jedi==0.20.1
+jedi==0.20.2
     # via ipython
 jinja2==3.1.6
     # via
@@ -118,13 +118,13 @@ matplotlib-inline==0.2.2
     #   ipython
 mistune==3.2.0
     # via nbconvert
-narwhals==2.28.0
+narwhals==2.30.0
     # via
     #   bokeh
     #   plotly
 nbclient==0.11.0
     # via nbconvert
-nbconvert==7.17.2
+nbconvert==7.18.0
     # via nbsphinx
 nbformat==5.11.1
     # via
@@ -135,7 +135,7 @@ nbsphinx==0.9.8
     # via pyopenms_viz (pyproject.toml)
 nest-asyncio2==1.7.4
     # via ipykernel
-numpy==2.5.4
+numpy==2.5.5
     # via
     #   bokeh
     #   contourpy
@@ -157,7 +157,7 @@ pandas==2.3.3
     # via pyopenms_viz (pyproject.toml)
 pandocfilters==1.5.1
     # via nbconvert
-parso==0.8.7
+parso==0.8.8
     # via jedi
 pexpect==4.9.0
     # via ipython
@@ -168,7 +168,7 @@ pillow==12.1.1
     #   matplotlib
     #   rdkit
     #   sphinx-gallery
-platformdirs==4.14.5
+platformdirs==4.14.10
     # via jupyter-core
 plotly==7.2.0
     # via pyopenms_viz (pyproject.toml)
@@ -303,7 +303,7 @@ tzdata==2025.3
     # via pandas
 urllib3==2.6.3
     # via requests
-wcwidth==0.9.4
+wcwidth==0.9.6
     # via prompt-toolkit
 webencodings==0.5.1
     # via
