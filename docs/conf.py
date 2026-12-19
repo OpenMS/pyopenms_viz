@@ -309,7 +309,7 @@ sphinx_gallery_conf = {
     "capture_repr": ("_repr_html_", "__repr__"),
     "image_scrapers": ("matplotlib", bokeh_scraper),
     "nested_sections": True,
-    "first_notebook_cell": "%pip install 'pyopenms_viz[all]' requests rdkit cairosvg pymzml",
+    "first_notebook_cell": "%pip install \"pyopenms_viz[all]\" requests rdkit cairosvg pymzml",
 }
 
 nbsphinx_execute = "never"
