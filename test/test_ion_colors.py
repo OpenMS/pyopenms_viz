@@ -11,6 +11,7 @@ GRAY = ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.DARKGRAY]
 
 
 def test_bare_fragment_ions_get_their_series_color():
+    assert _ion_color("b") == BLUE
     assert _ion_color("b3") == BLUE
     assert _ion_color("y3") == RED
     assert _ion_color("a1") == PURPLE

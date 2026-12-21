@@ -688,7 +688,7 @@ def _ion_color(ion: object) -> str:
     optional ``^n`` charge marker.
     """
     if isinstance(ion, str) and ion and ion[0] in _ION_COLOR_MAP:
-        if ion == ion[0] or _ION_ANNOTATION_RE.fullmatch(ion):
+        if _ION_ANNOTATION_RE.fullmatch(ion):
             return _ION_COLOR_MAP[ion[0]]
     return ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.DARKGRAY]
 
