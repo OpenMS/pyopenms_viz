@@ -168,7 +168,7 @@ pillow==12.1.1
     #   matplotlib
     #   rdkit
     #   sphinx-gallery
-platformdirs==4.14.10
+platformdirs==4.16.0
     # via jupyter-core
 plotly==7.2.0
     # via pyopenms_viz (pyproject.toml)
