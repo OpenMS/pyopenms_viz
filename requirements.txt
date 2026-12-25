@@ -118,7 +118,7 @@ matplotlib-inline==0.2.2
     #   ipython
 mistune==3.2.0
     # via nbconvert
-narwhals==2.30.0
+narwhals==2.31.0
     # via
     #   bokeh
     #   plotly
