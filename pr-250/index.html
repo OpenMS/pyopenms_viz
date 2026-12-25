@@ -473,18 +473,18 @@
 <section id="plotting-a-spectrum">
 <h3>Plotting a Spectrum<a class="headerlink" href="#plotting-a-spectrum" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="n">ms_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;path/to/ms_data.csv&quot;</span><span class="p">)</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">&quot;plotting.backend&quot;</span><span class="p">,</span> <span class="s2">&quot;ms_bokeh&quot;</span><span class="p">)</span>  <span class="c1"># try changing backend to &quot;ms_plotly&quot; or &quot;ms_matplotlib&quot;</span>
-<span class="n">ms_data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;m/z&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;spectrum&quot;</span><span class="p">)</span>
+<span class="n">ms_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"path/to/ms_data.csv"</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"plotting.backend"</span><span class="p">,</span> <span class="s2">"ms_bokeh"</span><span class="p">)</span>  <span class="c1"># try changing backend to "ms_plotly" or "ms_matplotlib"</span>
+<span class="n">ms_data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"m/z"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"spectrum"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="plotting-a-chromatogram">
 <h3>Plotting a Chromatogram<a class="headerlink" href="#plotting-a-chromatogram" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="n">ms_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;path/to/ms_data.csv&quot;</span><span class="p">)</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">&quot;plotting.backend&quot;</span><span class="p">,</span> <span class="s2">&quot;ms_bokeh&quot;</span><span class="p">)</span>  <span class="c1"># try changing backend to &quot;ms_plotly&quot; or &quot;ms_matplotlib&quot;</span>
-<span class="n">ms_data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;rt&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;chromatogram&quot;</span><span class="p">)</span>
+<span class="n">ms_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"path/to/ms_data.csv"</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"plotting.backend"</span><span class="p">,</span> <span class="s2">"ms_bokeh"</span><span class="p">)</span>  <span class="c1"># try changing backend to "ms_plotly" or "ms_matplotlib"</span>
+<span class="n">ms_data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"rt"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"chromatogram"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

@@ -543,17 +543,17 @@ Successfully installed lxml-5.3.0
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
-<span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;https://raw.githubusercontent.com/levitsky/pyteomics/master/tests/test.mzML&#39;</span>
-<span class="n">file_name</span> <span class="o">=</span> <span class="s1">&#39;test.mzML&#39;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://raw.githubusercontent.com/levitsky/pyteomics/master/tests/test.mzML'</span>
+<span class="n">file_name</span> <span class="o">=</span> <span class="s1">'test.mzML'</span>
 
 <span class="c1"># # Send a GET request to the URL</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
 
 <span class="c1"># # Save the content of the response to a file</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
     <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;File </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> downloaded successfully!&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'File </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> downloaded successfully!'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -564,18 +564,18 @@ Successfully installed lxml-5.3.0
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;./test.mzML&quot;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">"./test.mzML"</span>
 
 <span class="n">ms_level</span><span class="p">,</span> <span class="n">rt</span><span class="p">,</span> <span class="n">mz</span><span class="p">,</span> <span class="n">intens</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
 <span class="k">with</span> <span class="n">mzml</span><span class="o">.</span><span class="n">MzML</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">decode_binary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">scan</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
-        <span class="n">ms_level</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">&#39;ms level&#39;</span><span class="p">])</span>
-        <span class="n">rt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">&#39;scanList&#39;</span><span class="p">][</span><span class="s1">&#39;scan&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;scan start time&#39;</span><span class="p">])</span>
-        <span class="n">mz</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">&#39;m/z array&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
-        <span class="n">intens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">&#39;intensity array&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;ms_level&#39;</span><span class="p">:</span><span class="n">ms_level</span><span class="p">,</span> <span class="s1">&#39;rt&#39;</span><span class="p">:</span><span class="n">rt</span><span class="p">,</span> <span class="s1">&#39;mz&#39;</span><span class="p">:</span><span class="n">mz</span><span class="p">,</span> <span class="s1">&#39;int&#39;</span><span class="p">:</span><span class="n">intens</span><span class="p">})</span>
+        <span class="n">ms_level</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">'ms level'</span><span class="p">])</span>
+        <span class="n">rt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">'scanList'</span><span class="p">][</span><span class="s1">'scan'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'scan start time'</span><span class="p">])</span>
+        <span class="n">mz</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">'m/z array'</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+        <span class="n">intens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scan</span><span class="p">[</span><span class="s1">'intensity array'</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'ms_level'</span><span class="p">:</span><span class="n">ms_level</span><span class="p">,</span> <span class="s1">'rt'</span><span class="p">:</span><span class="n">rt</span><span class="p">,</span> <span class="s1">'mz'</span><span class="p">:</span><span class="n">mz</span><span class="p">,</span> <span class="s1">'int'</span><span class="p">:</span><span class="n">intens</span><span class="p">})</span>
 <span class="c1"># Explode mzarray and intarray columns to make the DataFrame long</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">explode</span><span class="p">([</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="s1">&#39;int&#39;</span><span class="p">])</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">explode</span><span class="p">([</span><span class="s1">'mz'</span><span class="p">,</span> <span class="s1">'int'</span><span class="p">])</span>
 <span class="n">df</span>
 </pre></div>
 </div>
