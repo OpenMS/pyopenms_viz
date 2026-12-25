@@ -8,7 +8,16 @@ import base64
 import gzip
 import numpy as np
 import pytest
-from pyopenms_viz.testing import BokehSnapshotExtension, PlotlySnapshotExtension
+from types import SimpleNamespace
+from PIL import Image
+import pandas as pd
+from pyopenms_viz.testing import (
+    BokehSnapshotExtension,
+    MatplotlibSnapshotExtension,
+    NumpySnapshotExtension,
+    PandasSnapshotExtension,
+    PlotlySnapshotExtension,
+)
 
 bokeh_compare = BokehSnapshotExtension.compare_json
 plotly_compare = PlotlySnapshotExtension.compare_json
@@ -76,3 +85,39 @@ def test_plotly_prepare_json():
         PlotlySnapshotExtension.prepare_json(snapshot),
         PlotlySnapshotExtension.prepare_json(output),
     )
+
+
+@pytest.mark.parametrize("with_name_order", [False, True])
+@pytest.mark.parametrize(
+    "extension, make_data",
+    [
+        (BokehSnapshotExtension, lambda: "<html>test</html>"),
+        (MatplotlibSnapshotExtension, lambda: Image.new("RGB", (2, 2), "red")),
+        (NumpySnapshotExtension, lambda: np.array([[1.0, 2.0], [3.0, 4.0]])),
+        (PandasSnapshotExtension, lambda: pd.DataFrame({"value": [1, 2]})),
+        (PlotlySnapshotExtension, lambda: '{"data": []}'),
+    ],
+)
+def test_write_snapshot_collection(tmp_path, extension, make_data, with_name_order):
+    data = make_data()
+    path = tmp_path / f"snapshot.{extension.file_extension}"
+
+    class Collection:
+        location = str(path)
+
+        def __iter__(self):
+            return iter([SimpleNamespace(data=data)])
+
+    kwargs = {"name_order": {"test": 0}} if with_name_order else {}
+    extension.write_snapshot_collection(snapshot_collection=Collection(), **kwargs)
+    assert path.is_file()
+
+    if extension is MatplotlibSnapshotExtension:
+        with Image.open(path) as saved:
+            np.testing.assert_array_equal(np.asarray(saved), np.asarray(data))
+    elif extension is NumpySnapshotExtension:
+        np.testing.assert_allclose(np.loadtxt(path), data)
+    elif extension is PandasSnapshotExtension:
+        pd.testing.assert_frame_equal(pd.read_hdf(path), data)
+    else:
+        assert path.read_text() == data
