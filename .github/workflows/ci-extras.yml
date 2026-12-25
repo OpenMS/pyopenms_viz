@@ -3,7 +3,10 @@ name: continuous-integration-extras
 # Run the tests with only one plotting library installed at a time, to catch
 # code that needs a library from another extra
 
-on: [push, pull_request]
+on: 
+  push:
+    branches: main
+  pull_request:
 
 # Cancel in-progress runs when a new push is made to the same branch/PR
 concurrency:
