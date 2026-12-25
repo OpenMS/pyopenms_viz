@@ -44,7 +44,7 @@ cssselect2==0.8.0
     # via cairosvg
 cycler==0.12.1
     # via matplotlib
-debugpy==1.8.22
+debugpy==1.8.23
     # via ipykernel
 defusedxml==0.7.1
     # via
