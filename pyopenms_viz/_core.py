@@ -849,12 +849,15 @@ class SpectrumPlot(BaseMSPlot, ABC):
         # Mirror spectrum
         if self.mirror_spectrum and self.reference_spectrum is not None:
             ## create a mirror spectrum
-            # Set intensity to negative values
-            reference_spectrum[self.y] = reference_spectrum[self.y] * -1
-
+            # Build the hover data before flipping the sign, so the hover shows
+            # the real (positive) intensity of the reference peaks
             _, reference_custom_hover_data = self.get_spectrum_tooltip_data(
                 reference_spectrum, self.x, self.y
             )
+
+            # Set intensity to negative values
+            reference_spectrum[self.y] = reference_spectrum[self.y] * -1
+
             reference_spectrum, reference_custom_hover_data = (
                 self.convert_for_line_plots(
                     reference_spectrum, self.x, self.y, reference_custom_hover_data
