@@ -1,6 +1,9 @@
 name: continuous-integration
 
-on: [push, pull_request]
+on: 
+  push:
+    branches: [main]
+  pull_request:
 
 # Cancel in-progress runs when a new push is made to the same branch/PR
 concurrency:
