@@ -76,7 +76,7 @@ class ColorGenerator:
             colormap (str or list, optional): The colormap to use for generating colors. Defaults to None.
             n (int, optional): The number of colors to generate. Defaults to None.
         """
-               if colormap is None:
+        if colormap is None:
             colors = list(self.color_blind_friendly_map.values())
         else:
             if isinstance(colormap, str):
