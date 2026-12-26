@@ -868,8 +868,8 @@ class SpectrumPlot(BaseMSPlot, ABC):
             # they follow the order its groups are drawn in
             color_mirror = self._get_colors(reference_spectrum, kind="peak")
 
-            mirrorSpectrumPlot = self.get_line_renderer(
-                data=reference_spectrum, color=color_mirror, config=self._config
+            mirrorSpectrumPlot = self._get_mirror_renderer(
+                reference_spectrum, color_mirror
             )
 
             # Stack reference custom hover data to custom hover data (only for interactive backends)
@@ -974,13 +974,16 @@ class SpectrumPlot(BaseMSPlot, ABC):
 
         return df
 
-    def _prepare_data(self, df, label_suffix=""):
+    def _get_mirror_renderer(self, data, color):
+        """Line renderer for the mirrored reference spectrum. Backends may override this to label its traces."""
+        return self.get_line_renderer(data=data, color=color, config=self._config)
+
+    def _prepare_data(self, df):
         """
         Prepare data for plotting based on configuration (relative intensity, bin peaks)
 
         Args:
             df (DataFrame): The data to prepare.
-            label_suffix (str, optional): The suffix to add to the label. Defaults to "", Only for plotly backend
 
         Returns:
             DataFrame: The prepared data with sequential indices (0, 1, 2, ...).
