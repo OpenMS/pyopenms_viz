@@ -32,6 +32,8 @@ def TEST_DATA_PATH():
         git_path = current_path / "test" / "test_data"
         if git_path.is_dir():
             return git_path.resolve()
+        if current_path.parent == current_path:
+            break  # reached the filesystem root
         current_path = current_path.parent
 
     raise ValueError("Could not find the test directory.")
