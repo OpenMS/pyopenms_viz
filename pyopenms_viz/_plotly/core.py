@@ -288,6 +288,9 @@ class PLOTLYLinePlot(PLOTLYPlot, LinePlot):
     Class for assembling a set of line plots in plotly
     """
 
+    # Appended to each group's trace name (e.g. " (ref)" for a mirrored reference spectrum)
+    trace_name_suffix = ""
+
     @APPEND_PLOT_DOC
     def plot(self):
         traces = []
@@ -305,7 +308,11 @@ class PLOTLYLinePlot(PLOTLYPlot, LinePlot):
                     x=df[self.x],
                     y=df[self.y],
                     mode="lines",
-                    name=group,
+                    name=(
+                        f"{group}{self.trace_name_suffix}"
+                        if self.trace_name_suffix
+                        else group
+                    ),
                     line=dict(color=self.current_color),
                 )
                 traces.append(trace)
@@ -617,13 +624,12 @@ class PLOTLYMobilogramPlot(PLOTLYChromatogramPlot, MobilogramPlot):
 
 
 class PLOTLYSpectrumPlot(PLOTLY_MSPlot, SpectrumPlot):
-    def _prepare_data(self, df, label_suffix=" (ref)"):
-        df = super()._prepare_data(df, label_suffix)
-        if self.reference_spectrum is not None and self.by is not None:
-            self.reference_spectrum[self.by] = (
-                self.reference_spectrum[self.by] + label_suffix
-            )
-        return df
+    def _get_mirror_renderer(self, data, color):
+        # Mark the reference traces in the legend only. The data keeps its
+        # original group names so ion colours and peak labels match the top spectrum.
+        renderer = super()._get_mirror_renderer(data, color)
+        renderer.trace_name_suffix = " (ref)"
+        return renderer
 
 
 class PLOTLYPeakMapPlot(PLOTLY_MSPlot, PeakMapPlot):
