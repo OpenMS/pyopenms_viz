@@ -23,7 +23,7 @@ Plot Spyogenes subplots ms_matplotlib
 
 Here we show how we can plot multiple chromatograms across runs together
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-77
+.. GENERATED FROM PYTHON SOURCE LINES 7-76
 
 
 
@@ -33,18 +33,8 @@ Here we show how we can plot multiple chromatograms across runs together
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
 
 
-    <Figure size 1000x1500 with 6 Axes>
-
-
-
-
-
-|
 
 .. code-block:: Python
 
@@ -87,8 +77,6 @@ Here we show how we can plot multiple chromatograms across runs together
 
     fig, axs = plt.subplots(len(np.unique(chrom_df["run"])), 1, figsize=(10, 15))
 
-    # plt.close ### required for running in jupyter notebook setting
-
     # For each run fill in the axs object with the corresponding chromatogram
     plot_list = []
     for i, run in enumerate(RUN_NAMES):
@@ -108,6 +96,7 @@ Here we show how we can plot multiple chromatograms across runs together
             xaxis_tick_font_size=12,
             yaxis_tick_font_size=12,
             canvas=axs[i],
+            show_plot=False,
             relative_intensity=True,
             annotation_data=current_bounds,
             xlabel="Retention Time (sec)",
@@ -117,12 +106,12 @@ Here we show how we can plot multiple chromatograms across runs together
         )
 
     fig.tight_layout()
-    fig
+    plt.show()
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.212 seconds)
+   **Total running time of the script:** (0 minutes 0.526 seconds)
 
 
 .. _sphx_glr_download_gallery_ms_matplotlib_plot_spyogenes_subplots_ms_matplotlib.py:
