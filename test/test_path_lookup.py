@@ -127,6 +127,66 @@ def test_find_git_directory_stops_at_root(code, source, git, tmp_path):
         assert out == (str(enclosing) if enclosing else "None")
 
 
+FIXTURE_PATH_TEST = (
+    "import pytest\n"
+    "\n"
+    "\n"
+    "@pytest.fixture(autouse=True)\n"
+    "def load_backend():\n"
+    "    # these checks do not need a plotting backend\n"
+    "    yield\n"
+    "\n"
+    "\n"
+    "def test_fixture_path(test_path):\n"
+    "    assert test_path.is_dir()\n"
+    "    print(test_path)\n"
+)
+
+DOCS_SETUP = """
+import importlib.util
+import sys
+import types
+# docs/conf.py imports plotly, which is optional, so stub it when it is missing
+try:
+    import plotly.io
+except ImportError:
+    plotly = types.ModuleType("plotly")
+    pio = types.ModuleType("plotly.io")
+    pio.renderers = types.SimpleNamespace(default=None)
+    plotly.io = pio
+    sys.modules["plotly"] = plotly
+    sys.modules["plotly.io"] = pio
+spec = importlib.util.spec_from_file_location("docs_conf", sys.argv[1])
+conf = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(conf)
+
+class App:
+    def add_css_file(self, name):
+        pass
+
+conf.setup(App())
+"""
+
+
+def run_fixture_path_test(root):
+    """Run the test_path fixture through pytest inside root and return its stdout"""
+    (root / "test" / "test_fixture_path.py").write_text(FIXTURE_PATH_TEST)
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-s", "-q",
+             "test/test_fixture_path.py"],
+            cwd=root,
+            env=dict(os.environ, PYTHONPATH=str(REPO_ROOT)),
+            capture_output=True,
+            text=True,
+            timeout=TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        pytest.fail(f"pytest did not finish within {TIMEOUT} seconds")
+    assert result.returncode == 0, result.stdout + result.stderr
+    return result.stdout
+
+
 def make_source_tree(root, git):
     """Copy test/conftest.py and test/test_data into root and add the given .git"""
     shutil.copytree(REPO_ROOT / "test" / "test_data", root / "test" / "test_data")
@@ -148,24 +208,39 @@ def test_test_path_fixture_without_git_dir(git, tmp_path):
         pytest.skip("temporary directory is inside a git repository")
     make_source_tree(tmp_path, git)
     # run the fixture through pytest itself inside the copied tree
-    (tmp_path / "test" / "test_fixture_path.py").write_text(
-        "def test_fixture_path(test_path):\n"
-        "    assert test_path.is_dir()\n"
-        "    print(test_path)\n"
+    out = run_fixture_path_test(tmp_path)
+    assert str(tmp_path / "test" / "test_data") in out
+
+
+ENCLOSING_GIT = pytest.mark.parametrize("git", ["dir", "file"], ids=["git_dir", "git_file"])
+
+
+@ENCLOSING_GIT
+def test_paths_in_source_tree_inside_other_repository(git, tmp_path):
+    """A source archive unpacked inside another repository keeps its own test and docs paths"""
+    # the enclosing repository has its own test data and gallery templates
+    if git == "dir":
+        (tmp_path / ".git").mkdir()
+    else:
+        (tmp_path / ".git").write_text("gitdir: /somewhere/else/.git/worktrees/outer\n")
+    (tmp_path / "test" / "test_data").mkdir(parents=True)
+    (tmp_path / "docs" / "gallery_scripts_template").mkdir(parents=True)
+
+    source = tmp_path / "pyopenms_viz-src"
+    make_source_tree(source, None)
+    shutil.copytree(
+        REPO_ROOT / "docs" / "gallery_scripts_template",
+        source / "docs" / "gallery_scripts_template",
     )
-    try:
-        result = subprocess.run(
-            [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-s", "-q",
-             "test/test_fixture_path.py"],
-            cwd=tmp_path,
-            capture_output=True,
-            text=True,
-            timeout=TIMEOUT,
-        )
-    except subprocess.TimeoutExpired:
-        pytest.fail(f"pytest did not finish within {TIMEOUT} seconds")
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert str(tmp_path / "test" / "test_data") in result.stdout
+    shutil.copy(REPO_ROOT / "docs" / "conf.py", source / "docs" / "conf.py")
+
+    out = run_fixture_path_test(source)
+    assert str(source / "test" / "test_data") in out
+    assert str(tmp_path / "test" / "test_data") not in out
+
+    run_lookup(DOCS_SETUP, source / "docs" / "conf.py")
+    assert (source / "docs" / "gallery_scripts" / "GALLERY_HEADER.rst").is_file()
+    assert not (tmp_path / "docs" / "gallery_scripts").exists()
 
 
 def test_test_data_path_in_repo():

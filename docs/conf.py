@@ -212,13 +212,8 @@ def setup(app):
 
     ########### create custom scripts for each backend #######
     # Iterate over all the files in the folder
-    git_directory = find_git_directory(Path(__file__).resolve())
-    if git_directory is None:
-        # no .git, for example in a source tarball
-        repo_path = Path(__file__).resolve().parents[1]
-    else:
-        repo_path = git_directory.parent
-    docs_path = repo_path / "docs"
+    # this file lives in docs/, also when the source is unpacked inside another repository
+    docs_path = Path(__file__).resolve().parent
     gallery_scripts_template = docs_path / Path(
         "gallery_scripts_template"
     )  # input directory

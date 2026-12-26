@@ -39,11 +39,8 @@ def find_git_directory(start_path):
 
 @pytest.fixture
 def test_path():
-    git_directory = find_git_directory(Path(__file__).resolve())
-    if git_directory is None:
-        # no .git, for example in a source tarball
-        return Path(__file__).resolve().parent / "test_data"
-    return git_directory.parent / "test" / "test_data"
+    # the test data sits next to this file in checkouts, worktrees and source archives
+    return Path(__file__).resolve().parent / "test_data"
 
 
 @pytest.fixture
