@@ -8,10 +8,19 @@ import base64
 import gzip
 import numpy as np
 import pytest
-from pyopenms_viz.testing import BokehSnapshotExtension, PlotlySnapshotExtension
+from pyopenms_viz import testing
 
-bokeh_compare = BokehSnapshotExtension.compare_json
-plotly_compare = PlotlySnapshotExtension.compare_json
+
+@pytest.fixture
+def bokeh_extension():
+    pytest.importorskip("bokeh")
+    return testing.BokehSnapshotExtension
+
+
+@pytest.fixture
+def plotly_extension():
+    pytest.importorskip("plotly")
+    return testing.PlotlySnapshotExtension
 
 
 @pytest.fixture(autouse=True)
@@ -20,7 +29,7 @@ def load_backend():
     yield
 
 
-@pytest.mark.parametrize("compare", [bokeh_compare, plotly_compare])
+@pytest.mark.parametrize("extension", ["bokeh_extension", "plotly_extension"])
 @pytest.mark.parametrize(
     "json1, json2, expected",
     [
@@ -36,14 +45,15 @@ def load_backend():
         ([float("nan")], [float("nan")], True),
     ],
 )
-def test_compare_json(compare, json1, json2, expected):
+def test_compare_json(request, extension, json1, json2, expected):
+    compare = request.getfixturevalue(extension).compare_json
     assert compare(json1, json2) is expected
 
 
-def test_bokeh_ignored_keys():
+def test_bokeh_ignored_keys(bokeh_extension):
     snapshot = {"version": "3.6.0", "id": "p1001", "a": 1}
     output = {"version": "3.10.0", "id": "p2002", "config": {}, "a": 1}
-    assert bokeh_compare(snapshot, output)
+    assert bokeh_extension.compare_json(snapshot, output)
 
 
 def _bokeh_ndarray(values, compress):
@@ -59,20 +69,20 @@ def _bokeh_ndarray(values, compress):
     }
 
 
-def test_bokeh_decode_arrays():
-    plain = BokehSnapshotExtension.decode_arrays(_bokeh_ndarray([1.0, 2.0], False))
-    gzipped = BokehSnapshotExtension.decode_arrays(_bokeh_ndarray([1.0, 2.0], True))
-    changed = BokehSnapshotExtension.decode_arrays(_bokeh_ndarray([1.0, 3.0], True))
+def test_bokeh_decode_arrays(bokeh_extension):
+    plain = bokeh_extension.decode_arrays(_bokeh_ndarray([1.0, 2.0], False))
+    gzipped = bokeh_extension.decode_arrays(_bokeh_ndarray([1.0, 2.0], True))
+    changed = bokeh_extension.decode_arrays(_bokeh_ndarray([1.0, 3.0], True))
     assert plain["array"] == [1.0, 2.0]
-    assert bokeh_compare(plain, gzipped)
-    assert not bokeh_compare(plain, changed)
+    assert bokeh_extension.compare_json(plain, gzipped)
+    assert not bokeh_extension.compare_json(plain, changed)
 
 
-def test_plotly_prepare_json():
+def test_plotly_prepare_json(plotly_extension):
     bdata = base64.b64encode(np.array([1.0, np.nan]).tobytes()).decode()
     snapshot = {"data": [{"x": [1.0, None]}], "layout": {"template": {"data": {"heatmapgl": []}}}}
     output = {"data": [{"x": {"dtype": "f8", "bdata": bdata}}], "layout": {"template": {"data": {"scattermap": []}}}}
-    assert plotly_compare(
-        PlotlySnapshotExtension.prepare_json(snapshot),
-        PlotlySnapshotExtension.prepare_json(output),
+    assert plotly_extension.compare_json(
+        plotly_extension.prepare_json(snapshot),
+        plotly_extension.prepare_json(output),
     )

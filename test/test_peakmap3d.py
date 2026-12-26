@@ -12,6 +12,8 @@ import pandas as pd
 def load_backend(request):
     import pandas as pd
 
+    # skip backends whose plotting library is not installed
+    pytest.importorskip(request.param.removeprefix("ms_"))
     pd.set_option("plotting.backend", request.param)
 
 

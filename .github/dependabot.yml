@@ -21,28 +21,13 @@ updates:
       - dependency-name: "tinycss2"
 
     groups:
-      # ===============================
-      # ABI / compiled scientific stack
-      # ===============================
-
-      numpy-updates:
-        patterns: ["numpy"]
-        update-types: ["patch", "minor"]
-
-      pandas-updates:
-        patterns: ["pandas"]
-        update-types: ["patch", "minor"]
-
-      rdkit-updates:
-        patterns: ["rdkit"]
-        update-types: ["patch", "minor"]
-
-      pymzml-updates:
-        patterns: ["pymzml"]
-        update-types: ["patch", "minor"]
+      # A dependency joins the first group it matches, so the catch-all groups
+      # at the bottom must stay last. They keep the number of PRs low: without
+      # them every remaining dependency would get its own PR.
 
       # ===============================
-      # Visualization
+      # Kept apart: these can change plot snapshots or the rendered docs, so
+      # they may need manual work and should not hold up the routine updates
       # ===============================
 
       matplotlib-updates:
@@ -55,63 +40,10 @@ updates:
           - "pyparsing"
 
       bokeh-updates:
-        patterns:
-          - "bokeh*"
-          - "xyzservices"
-          - "narwhals"
+        patterns: ["bokeh*"]
 
       plotly-updates:
         patterns: ["plotly*"]
-
-      graphics-dependencies:
-        patterns:
-          - "pillow"
-          - "cairosvg"
-          - "cairocffi"
-          - "defusedxml"
-        update-types: ["patch", "minor"]
-
-      # ===============================
-      # Notebook runtime
-      # ===============================
-
-      ipykernel-updates:
-        patterns:
-          - "ipykernel"
-          - "debugpy"
-          - "pyzmq"
-          - "psutil"
-          - "nest-asyncio"
-          - "tornado"
-
-      notebook-stack:
-        patterns:
-          - "ipython*"
-          - "prompt-toolkit"
-          - "jedi"
-          - "parso"
-          - "pexpect"
-          - "ptyprocess"
-          - "wcwidth"
-          - "decorator"
-          - "jupyter*"
-          - "nbclient"
-          - "nbformat"
-          - "nbconvert"
-          - "traitlets"
-          - "platformdirs"
-          - "jupyterlab-pygments"
-
-      # ===============================
-      # Docs & testing
-      # ===============================
-
-      pytest-updates:
-        patterns:
-          - "pytest*"
-          - "syrupy"
-          - "pluggy"
-          - "iniconfig"
 
       sphinx-updates:
         patterns:
@@ -130,57 +62,13 @@ updates:
         patterns: ["docutils"]
 
       # ===============================
-      # HTTP / TLS
+      # Everything else: one PR for routine updates, one for major versions
       # ===============================
 
-      http-stack:
-        patterns:
-          - "requests"
-          - "urllib3"
-          - "certifi"
-          - "charset-normalizer"
-          - "idna"
-
-      # ===============================
-      # Text / parsing / schema
-      # ===============================
-
-      text-and-schema:
-        patterns:
-          - "jsonschema"
-          - "jsonschema-specifications"
-          - "referencing"
-          - "rpds-py"
-          - "regex"
-          - "beautifulsoup4"
-          - "soupsieve"
-          - "bleach"
-          - "pygments"
-          - "mistune"
-          - "pandocfilters"
-          - "cssselect2"
-
-      # ===============================
-      # Low-risk plumbing
-      # ===============================
-
-      stable-dependencies:
-        patterns:
-          - "attrs"
-          - "packaging"
-          - "pytz"
-          - "tzdata"
-          - "python-dateutil"
-          - "jinja2"
-          - "pyyaml"
-          - "six"
-          - "typing-extensions"
-          - "markupsafe"
-
-      # ===============================
-      # Everything else
-      # ===============================
-
-      other-dependencies:
+      routine-updates:
         patterns: ["*"]
+        update-types: ["patch", "minor"]
 
+      major-updates:
+        patterns: ["*"]
+        update-types: ["major"]
