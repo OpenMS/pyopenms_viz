@@ -601,22 +601,27 @@
 <td><p>Color for annotations. Defaults to None.</p></td>
 <td><p>None</p></td>
 </tr>
-<tr class="row-odd"><td><p>aggregation_method</p></td>
+<tr class="row-odd"><td><p>annotation_match_peak_color</p></td>
+<td><p>bool</p></td>
+<td><p>Color annotation text like its peak (from peak_color or ion_annotation) when annotation_color is not set. Defaults to False.</p></td>
+<td><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>aggregation_method</p></td>
 <td><p>Literal[“mean”, “sum”, “max”]</p></td>
 <td><p>Method for aggregating data. Defaults to “max”.</p></td>
 <td><p>“max”</p></td>
 </tr>
-<tr class="row-even"><td><p>xlabel</p></td>
+<tr class="row-odd"><td><p>xlabel</p></td>
 <td><p>str</p></td>
 <td><p>Label for the X-axis. Defaults to “mass-to-charge”.</p></td>
 <td><p>“mass-to-charge”</p></td>
 </tr>
-<tr class="row-odd"><td><p>ylabel</p></td>
+<tr class="row-even"><td><p>ylabel</p></td>
 <td><p>str</p></td>
 <td><p>Label for the Y-axis. Defaults to “Intensity”.</p></td>
 <td><p>“Intensity”</p></td>
 </tr>
-<tr class="row-even"><td><p>title</p></td>
+<tr class="row-odd"><td><p>title</p></td>
 <td><p>str</p></td>
 <td><p>Title of the plot. Defaults to “Mass Spectrum”.</p></td>
 <td><p>“Mass Spectrum”</p></td>
