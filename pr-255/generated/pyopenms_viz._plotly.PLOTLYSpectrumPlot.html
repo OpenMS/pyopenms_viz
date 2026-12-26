@@ -31,12 +31,12 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9b4a1398" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=aa445b9a" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9b4a1398" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=aa445b9a" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -565,23 +565,9 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyopenms_viz._plotly.</span></span><span class="sig-name descname"><span class="pre">PLOTLYSpectrumPlot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="pyopenms_viz._plotly.PLOTLY_MSPlot.html#pyopenms_viz._plotly.PLOTLY_MSPlot" title="pyopenms_viz._plotly.core.PLOTLY_MSPlot"><code class="xref py py-class docutils literal notranslate"><span class="pre">PLOTLY_MSPlot</span></code></a>, <a class="reference internal" href="pyopenms_viz._core.SpectrumPlot.html#pyopenms_viz._core.SpectrumPlot" title="pyopenms_viz._core.SpectrumPlot"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectrumPlot</span></code></a></p>
 <dl class="py method">
-<dt class="sig sig-object py" id="pyopenms_viz._plotly.PLOTLYSpectrumPlot._prepare_data">
-<span class="sig-name descname"><span class="pre">_prepare_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span> <span class="pre">(ref)'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot._prepare_data" title="Link to this definition">#</a></dt>
-<dd><p>Prepare data for plotting based on configuration (relative intensity, bin peaks)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>df</strong> (<em>DataFrame</em>) – The data to prepare.</p></li>
-<li><p><strong>label_suffix</strong> (<em>str</em><em>, </em><em>optional</em>) – The suffix to add to the label. Defaults to “”, Only for plotly backend</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The prepared data with sequential indices (0, 1, 2, …).</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>DataFrame</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="pyopenms_viz._plotly.PLOTLYSpectrumPlot._get_mirror_renderer">
+<span class="sig-name descname"><span class="pre">_get_mirror_renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot._get_mirror_renderer" title="Link to this definition">#</a></dt>
+<dd><p>Line renderer for the mirrored reference spectrum. Backends may override this to label its traces.</p>
 </dd></dl>
 
 </dd></dl>
@@ -636,7 +622,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot"><code class="docutils literal notranslate"><span class="pre">PLOTLYSpectrumPlot</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot._prepare_data"><code class="docutils literal notranslate"><span class="pre">PLOTLYSpectrumPlot._prepare_data()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyopenms_viz._plotly.PLOTLYSpectrumPlot._get_mirror_renderer"><code class="docutils literal notranslate"><span class="pre">PLOTLYSpectrumPlot._get_mirror_renderer()</span></code></a></li>
 </ul>
 </li>
 </ul>

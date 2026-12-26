@@ -20,8 +20,8 @@
     "tags": []
    },
    "source": [
-    "<a href=\"https://notebooks.gesis.org/binder/v2/gh/OpenMS/pyopenms_viz/main?filepath=docs/Data Formatting/alphatims.ipynb\" target=\"_blank\">\n",
-    "    <img src=\"https://mybinder.org/badge_logo.svg\" alt=\"Launch on Binder\" style=\"width: 150px;\"/>\n",
+    "<a href=\"https://colab.research.google.com/github/OpenMS/pyopenms_viz/blob/main/docs/Data%20Formatting/alphatims.ipynb\" target=\"_blank\">\n",
+    "    <img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/>\n",
     "</a>\n",
     "<br></br>"
    ]
@@ -41,7 +41,8 @@
    "metadata": {},
    "outputs": [],
    "source": [
-    "!pip install alphatims --quiet"
+    "%pip install pyopenms_viz\n",
+    "!pip install alphatims requests --quiet"
    ]
   },
   {

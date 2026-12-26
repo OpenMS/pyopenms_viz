@@ -95,29 +95,6 @@ p.rubric+dl.py.function {
     gap: 1rem;
 }
 
-/* Make the Binder rocket fly */
-@media (min-width: 960px) {
-  .fa-rocket {
-    &:hover {
-        animation: readyRocket 0.5s ease, flyRocket 1s ease infinite 0.5s;
-    }
-  }
-}
-
-
-@keyframes readyRocket {
-  0% {transform: rotate(0deg);}
-  100% {transform: rotate(-35deg);}
-}
-@keyframes flyRocket {
-  0% {transform: rotate(-35deg) translate(0, 0);}
-  70% {transform: rotate(-35deg) translate(20px, -20px);}
-  71% {transform: rotate(-35deg) translate(-10px, -20px);}
-  72% {transform: rotate(-35deg) translate(-10px, 5px);}
-  73% {transform: rotate(-35deg) translate(-20px, 20px);}
-  100% {transform: rotate(-35deg) translate(0px, 0px);}
-}
-
 /* Enlarge logo */
 .navbar-brand img {
     scale: 2.0

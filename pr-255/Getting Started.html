@@ -31,13 +31,13 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9b4a1398" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=aa445b9a" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9b4a1398" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=aa445b9a" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -488,8 +488,8 @@
                   
   <section id="Getting-Started">
 <h1>Getting Started<a class="headerlink" href="#Getting-Started" title="Link to this heading">#</a></h1>
-<a href="https://notebooks.gesis.org/binder/v2/gh/OpenMS/pyopenms_viz/main?filepath=docs/Getting Started.ipynb" target="_blank">
-    <img src="https://mybinder.org/badge_logo.svg" alt="Launch on Binder" style="width: 150px;"/>
+<a href="https://colab.research.google.com/github/OpenMS/pyopenms_viz/blob/main/docs/Getting%20Started.ipynb" target="_blank">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 <br></br><div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="_downloads/0e57c35c423d9ff4f0e6a63bfa40fb94/Getting%20Started.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook</span></code></a></p>
@@ -507,8 +507,8 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyopenms&gt;=3.6"</span><span class="w"> </span>alphatims<span class="w"> </span>--quiet
-<span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">pandas</span><span class="o">==</span><span class="m">2</span>.1.4<span class="w"> </span>--quiet<span class="w"> </span>#<span class="w"> </span>this<span class="w"> </span>version<span class="w"> </span>avoids<span class="w"> </span>warning<span class="w"> </span>messages<span class="w"> </span>with<span class="w"> </span>alphatims
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pip</span> install "pyopenms_viz[all]"
+<span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyopenms&gt;=3.6"</span><span class="w"> </span>alphatims<span class="w"> </span>requests<span class="w"> </span>--quiet
 </pre></div>
 </div>
 </div>
@@ -569,7 +569,7 @@
 </section>
 <section id="Overview">
 <h2>Overview<a class="headerlink" href="#Overview" title="Link to this heading">#</a></h2>
-<div style="text-align: center;"><p><img alt="PyOpenMS-Viz Figure 1" src="_images/figure1.svg" /></p>
+<div style="text-align: center;"><p><img alt="PyOpenMS-Viz Figure 1" src="https://raw.githubusercontent.com/OpenMS/pyopenms_viz/main/docs/img/figure1.svg" /></p>
 </div><p><code class="docutils literal notranslate"><span class="pre">pyopenms-viz</span></code> is a plotting framework supporting multiple plot common mass spectrometry plot types including the Spectrum, Chromatogram, PeakMap and Mobilogram. Plotting is achieved by calling the <code class="docutils literal notranslate"><span class="pre">plot()</span></code> method on a <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code> object containing mass spectrometry data in long format. For more information on how to format your data into a <code class="docutils literal notranslate"><span class="pre">pd.DataFrame</span></code> please see <a class="reference internal" href="Data%20Formatting/Data%20Formatting.html"><span class="doc">Data Formatting</span></a></p>
 <section id="The-plot()-Method">
 <h3>The <code class="docutils literal notranslate"><span class="pre">plot()</span></code> Method<a class="headerlink" href="#The-plot()-Method" title="Link to this heading">#</a></h3>
