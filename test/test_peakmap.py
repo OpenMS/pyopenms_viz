@@ -6,7 +6,6 @@ test/test_peakmap
 import pytest
 import pandas as pd
 import pyopenms_viz as oms_viz
-from bokeh.models import GlyphRenderer
 
 @pytest.mark.parametrize(
     "kwargs",
@@ -104,6 +103,8 @@ def _plotted_intensities(fig):
     elif backend == "ms_plotly":
         values = [v for trace in fig.data for v in trace.marker.color]
     else:
+        from bokeh.models import GlyphRenderer
+
         values = [
             v
             for renderer in fig.select({"type": GlyphRenderer})
