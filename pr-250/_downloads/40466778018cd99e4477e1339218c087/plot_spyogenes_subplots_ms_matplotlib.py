@@ -43,8 +43,6 @@ RUN_NAMES = [
 
 fig, axs = plt.subplots(len(np.unique(chrom_df["run"])), 1, figsize=(10, 15))
 
-# plt.close ### required for running in jupyter notebook setting
-
 # For each run fill in the axs object with the corresponding chromatogram
 plot_list = []
 for i, run in enumerate(RUN_NAMES):
@@ -64,6 +62,7 @@ for i, run in enumerate(RUN_NAMES):
         xaxis_tick_font_size=12,
         yaxis_tick_font_size=12,
         canvas=axs[i],
+        show_plot=False,
         relative_intensity=True,
         annotation_data=current_bounds,
         xlabel="Retention Time (sec)",
@@ -73,4 +72,4 @@ for i, run in enumerate(RUN_NAMES):
     )
 
 fig.tight_layout()
-fig
+plt.show()

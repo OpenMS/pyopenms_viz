@@ -11,7 +11,7 @@
         :class: sphx-glr-download-link-note
 
         :ref:`Go to the end <sphx_glr_download_gallery_ms_bokeh_plot_peakmap_ms_bokeh.py>`
-        to download the full example code or to run this example in your browser via Binder.
+        to download the full example code.
 
 .. rst-class:: sphx-glr-example-title
 
@@ -97,7 +97,7 @@ This shows a peakmap across m/z and retention time. This peakmap is quite clean 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.486 seconds)
+   **Total running time of the script:** (0 minutes 0.226 seconds)
 
 
 .. _sphx_glr_download_gallery_ms_bokeh_plot_peakmap_ms_bokeh.py:
@@ -105,13 +105,6 @@ This shows a peakmap across m/z and retention time. This peakmap is quite clean 
 .. only:: html
 
   .. container:: sphx-glr-footer sphx-glr-footer-example
-
-    .. container:: binder-badge
-
-      .. image:: images/binder_badge_logo.svg
-        :target: https://notebooks.gesis.org/binder/v2/gh/OpenMS/pyopenms_viz/gh_pages?filepath=notebooks/gallery/ms_bokeh/plot_peakmap_ms_bokeh.ipynb
-        :alt: Launch binder
-        :width: 150 px
 
     .. container:: sphx-glr-download sphx-glr-download-jupyter
 
