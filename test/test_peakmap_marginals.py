@@ -6,7 +6,6 @@ test/test_peakmap
 import numpy as np
 import pytest
 import pandas as pd
-from bokeh.models import GlyphRenderer
 
 
 def test_peakmap_marginals(featureMap_data, snapshot):
@@ -81,6 +80,9 @@ def _marginal_heights(fig):
         x_points = [p for t in fig.data if t.yaxis == "y3" for p in zip(t.x, t.y)]
         y_points = [(rt, v) for t in fig.data if t.xaxis == "x3" for v, rt in zip(t.x, t.y)]
     else:
+        # imported here so the module loads without bokeh installed
+        from bokeh.models import GlyphRenderer
+
         # a marginal's data has only one of the two axis columns
         x_points, y_points = [], []
         for renderer in fig.select({"type": GlyphRenderer}):
