@@ -27,8 +27,10 @@ def find_git_directory(start_path):
     current_path = start_path
     while current_path:
         git_path = current_path / ".git"
-        if git_path.is_dir():
+        if git_path.exists():
             return git_path.resolve()
+        if current_path.parent == current_path:
+            break  # reached the filesystem root
         current_path = current_path.parent
 
     # If .git is not found in any parent directory, return None
@@ -37,7 +39,8 @@ def find_git_directory(start_path):
 
 @pytest.fixture
 def test_path():
-    return find_git_directory(Path(__file__).resolve()).parent / "test" / "test_data"
+    # the test data sits next to this file in checkouts, worktrees and source archives
+    return Path(__file__).resolve().parent / "test_data"
 
 
 @pytest.fixture

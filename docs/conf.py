@@ -45,8 +45,10 @@ def find_git_directory(start_path):
     current_path = start_path
     while current_path:
         git_path = current_path / ".git"
-        if git_path.is_dir():
+        if git_path.exists():
             return git_path.resolve()
+        if current_path.parent == current_path:
+            break  # reached the filesystem root
         current_path = current_path.parent
 
     # If .git is not found in any parent directory, return None
@@ -210,7 +212,8 @@ def setup(app):
 
     ########### create custom scripts for each backend #######
     # Iterate over all the files in the folder
-    docs_path = find_git_directory(Path(__file__).resolve()).parent / "docs"
+    # this file lives in docs/, also when the source is unpacked inside another repository
+    docs_path = Path(__file__).resolve().parent
     gallery_scripts_template = docs_path / Path(
         "gallery_scripts_template"
     )  # input directory
