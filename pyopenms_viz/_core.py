@@ -1045,11 +1045,23 @@ class SpectrumPlot(BaseMSPlot, ABC):
             # Else just use default colors
             return ColorGenerator()
 
+    def _get_peak_matched_annotation_colors(self, data: DataFrame):
+        """Annotation colors matching each peak, black if the peaks aren't colored."""
+        if self.peak_color is not None and self.peak_color in data.columns:
+            return data[self.peak_color]
+        if self.ion_annotation is not None and self.ion_annotation in data.columns:
+            return self._get_ion_color_annotation(data[self.ion_annotation])
+        return "black"
+
     def _get_annotations(self, data: DataFrame, x: str, y: str):
         """Create annotations for each peak. Return lists of texts, x and y locations and colors."""
 
         if self.annotation_color is None:
-            data["annotation_color"] = "black"
+            data["annotation_color"] = (
+                self._get_peak_matched_annotation_colors(data)
+                if self.annotation_match_peak_color
+                else "black"
+            )
 
         annotation_color_column = (
             "annotation_color"

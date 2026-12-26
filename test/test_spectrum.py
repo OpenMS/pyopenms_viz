@@ -210,6 +210,99 @@ def test_spectrum_peak_colors_match_categorical_ions():
     assert _peak_colors(ax) == {100: ION_COLORS["b3+"], 80: ION_COLORS["y3+"]}
 
 
+def _annotation_colors(out):
+    """Map annotation text to its colour, whichever backend drew the plot."""
+    backend = pd.options.plotting.backend
+    if backend == "ms_matplotlib":
+        return {t.get_text(): t.get_color() for t in out.texts}
+    if backend == "ms_plotly":
+        return {a.text: a.font.color for a in out.layout.annotations}
+    from bokeh.models import Label
+
+    return {label.text: label.text_color for label in out.select({"type": Label})}
+
+
+def _ion_data(ions=("b3+", "y3+"), mzs=(300.1, 400.2), intensities=(100, 80)):
+    return pd.DataFrame(
+        {"mz": list(mzs), "intensity": list(intensities), "ion": list(ions)}
+    )
+
+
+def _plot_ions(data, **kwargs):
+    return data.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        ion_annotation="ion",
+        annotate_mz=False,
+        show_plot=False,
+        **kwargs,
+    )
+
+
+def test_annotation_color_black_by_default():
+    out = _plot_ions(_ion_data())
+    assert _annotation_colors(out) == {"b3+": "black", "y3+": "black"}
+
+
+def test_annotation_matches_peak_color_for_ions():
+    out = _plot_ions(_ion_data(), annotation_match_peak_color=True)
+    assert _annotation_colors(out) == ION_COLORS
+
+
+def test_annotation_matches_peak_color_column():
+    data = _ion_data().assign(color=["#112233", "#445566"])
+    out = data.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        peak_color="color",
+        custom_annotation="ion",
+        annotate_mz=False,
+        annotation_match_peak_color=True,
+        show_plot=False,
+    )
+    assert _annotation_colors(out) == {"b3+": "#112233", "y3+": "#445566"}
+
+
+def test_explicit_annotation_color_overrides_peak_color_matching():
+    # annotation_color names a column holding the colour of each annotation
+    data = _ion_data().assign(label_color=["red", "green"])
+    out = _plot_ions(
+        data, annotation_color="label_color", annotation_match_peak_color=True
+    )
+    assert _annotation_colors(out) == {"b3+": "red", "y3+": "green"}
+
+
+def test_annotation_match_falls_back_to_black_without_peak_colors():
+    data = _ion_data()
+    out = data.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        custom_annotation="ion",
+        annotate_mz=False,
+        annotation_match_peak_color=True,
+        show_plot=False,
+    )
+    assert _annotation_colors(out) == {"b3+": "black", "y3+": "black"}
+
+
+def test_mirror_annotation_matches_peak_color():
+    reference = _ion_data(("a2+", "z1+"), mzs=(310.1, 410.2), intensities=(90, 70))
+    out = _plot_ions(
+        _ion_data(),
+        mirror_spectrum=True,
+        reference_spectrum=reference,
+        annotation_match_peak_color=True,
+    )
+    assert _annotation_colors(out) == {
+        **ION_COLORS,
+        "a2+": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.PURPLE],
+        "z1+": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.ORANGE],
+    }
+
+
 # New tests for plot_spectrum function
 def test_plot_spectrum_basic(spectrum_data):
     pytest.importorskip("matplotlib")
