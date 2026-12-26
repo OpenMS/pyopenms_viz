@@ -55,3 +55,13 @@ def test_constants_star_import_includes_icons():
     exec("from pyopenms_viz.constants import *", namespace)
     assert namespace["PEAK_BOUNDARY_ICON"].size[0] > 0
     assert namespace["FEATURE_BOUNDARY_ICON"].size[0] > 0
+
+
+@pytest.mark.parametrize("colormap", ["grayscale", "Dark2", "viridis"])
+def test_named_colormap_without_n(colormap):
+    if colormap == "viridis":
+        pytest.importorskip("matplotlib")
+    n_default = len(ColorGenerator().colors)
+    colors = ColorGenerator(colormap=colormap).colors
+    assert colors == ColorGenerator(colormap=colormap, n=n_default).colors
+    assert len(colors) == n_default
