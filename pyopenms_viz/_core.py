@@ -1224,17 +1224,17 @@ class PeakMapPlot(BaseMSPlot, ABC):
             self.data[self.y] = cut(self.data[self.y], bins=self.num_y_bins)
             if self.z is not None:
                 if self.by is not None:
-                    # Group by x, y and by columns and calculate the mean intensity within each bin
+                    # Group by x, y and by columns and aggregate the intensities within each bin
                     self.data = (
                         self.data.groupby([self.x, self.y, self.by], observed=True)
                         .agg({self.z: self.aggregation_method})
                         .reset_index()
                     )
                 else:
-                    # Group by x and y bins and calculate the mean intensity within each bin
+                    # Group by x and y bins and aggregate the intensities within each bin
                     self.data = (
                         self.data.groupby([self.x, self.y], observed=True)
-                        .agg({self.z: "mean"})
+                        .agg({self.z: self.aggregation_method})
                         .reset_index()
                     )
             self.data[self.x] = (
