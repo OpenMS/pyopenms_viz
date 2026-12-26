@@ -1,13 +1,15 @@
 import pytest
 import pandas as pd
-import matplotlib
+import sys
 from pathlib import Path
-from pyopenms_viz.testing import (
-    MatplotlibSnapshotExtension,
-    BokehSnapshotExtension,
-    PlotlySnapshotExtension,
-)
-matplotlib.use('Agg')
+from pyopenms_viz import testing
+
+try:
+    import matplotlib
+
+    matplotlib.use('Agg')
+except ImportError:
+    pass  # optional, tests that need it are skipped
 
 def find_git_directory(start_path):
     """Find the full path to the nearest '.git' directory by climbing up the directory tree.
@@ -42,11 +44,11 @@ def test_path():
 def snapshot(snapshot):
     current_backend = pd.options.plotting.backend
     if current_backend == "ms_matplotlib":
-        return snapshot.use_extension(MatplotlibSnapshotExtension)
+        return snapshot.use_extension(testing.MatplotlibSnapshotExtension)
     elif current_backend == "ms_bokeh":
-        return snapshot.use_extension(BokehSnapshotExtension)
+        return snapshot.use_extension(testing.BokehSnapshotExtension)
     elif current_backend == "ms_plotly":
-        return snapshot.use_extension(PlotlySnapshotExtension)
+        return snapshot.use_extension(testing.PlotlySnapshotExtension)
     else:
         raise ValueError(f"Backend {current_backend} not supported")
 
@@ -57,6 +59,8 @@ def snapshot(snapshot):
 def load_backend(request):
     import pandas as pd
 
+    # skip backends whose plotting library is not installed
+    pytest.importorskip(request.param.removeprefix("ms_"))
     pd.set_option("plotting.backend", request.param)
     yield
 
@@ -88,6 +92,6 @@ def chromatogram_features(test_path):
 @pytest.fixture(autouse=True)
 def close_plots():
     """Close all plots after each test to prevent GUI hangs"""
-    import matplotlib.pyplot as plt
     yield
-    plt.close('all')
+    if "matplotlib.pyplot" in sys.modules:
+        sys.modules["matplotlib.pyplot"].close('all')

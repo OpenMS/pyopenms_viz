@@ -10,7 +10,7 @@ from typing import Any, List, Literal, Tuple
 
 import numpy as np
 import pandas as pd
-from numpy import log1p, mean, nan, repeat
+from numpy import expm1, log1p, mean, nan, repeat
 from pandas import Interval, concat, cut
 from pandas.core.dtypes.common import is_integer
 from pandas.core.dtypes.generic import ABCDataFrame
@@ -669,6 +669,30 @@ class MobilogramPlot(ChromatogramPlot, ABC):
         self._modify_y_range((0, self.data[self.y].max()), (0, 0.1))
 
 
+_ION_COLOR_MAP = {
+    "a": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.PURPLE],
+    "b": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.BLUE],
+    "c": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.LIGHTBLUE],
+    "x": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.YELLOW],
+    "y": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.RED],
+    "z": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.ORANGE],
+}
+_ION_ANNOTATION_RE = re.compile(r"^[abcxyz][0-9]*(?:\^[0-9]*)?[+-]*$")
+
+
+def _ion_color(ion: object) -> str:
+    """Return the fragment color for an ion label, or dark gray when it is not one.
+
+    OpenMS writes singly charged ions without a sign (``b3``) and multi-charged ions
+    with repeated signs (``b8++``), so accept zero or more charge signs after an
+    optional ``^n`` charge marker.
+    """
+    if isinstance(ion, str) and ion and ion[0] in _ION_COLOR_MAP:
+        if _ION_ANNOTATION_RE.fullmatch(ion):
+            return _ION_COLOR_MAP[ion[0]]
+    return ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.DARKGRAY]
+
+
 class SpectrumPlot(BaseMSPlot, ABC):
     @property
     def _kind(self):
@@ -825,19 +849,24 @@ class SpectrumPlot(BaseMSPlot, ABC):
         # Mirror spectrum
         if self.mirror_spectrum and self.reference_spectrum is not None:
             ## create a mirror spectrum
-            # Set intensity to negative values
-            reference_spectrum[self.y] = reference_spectrum[self.y] * -1
-
-            color_mirror = self._get_colors(reference_spectrum, kind="peak")
-
+            # Build the hover data before flipping the sign, so the hover shows
+            # the real (positive) intensity of the reference peaks
             _, reference_custom_hover_data = self.get_spectrum_tooltip_data(
                 reference_spectrum, self.x, self.y
             )
+
+            # Set intensity to negative values
+            reference_spectrum[self.y] = reference_spectrum[self.y] * -1
+
             reference_spectrum, reference_custom_hover_data = (
                 self.convert_for_line_plots(
                     reference_spectrum, self.x, self.y, reference_custom_hover_data
                 )
             )
+
+            # Like the main spectrum, take colours from the converted data so
+            # they follow the order its groups are drawn in
+            color_mirror = self._get_colors(reference_spectrum, kind="peak")
 
             mirrorSpectrumPlot = self._get_mirror_renderer(
                 reference_spectrum, color_mirror
@@ -1019,11 +1048,23 @@ class SpectrumPlot(BaseMSPlot, ABC):
             # Else just use default colors
             return ColorGenerator()
 
+    def _get_peak_matched_annotation_colors(self, data: DataFrame):
+        """Annotation colors matching each peak, black if the peaks aren't colored."""
+        if self.peak_color is not None and self.peak_color in data.columns:
+            return data[self.peak_color]
+        if self.ion_annotation is not None and self.ion_annotation in data.columns:
+            return self._get_ion_color_annotation(data[self.ion_annotation])
+        return "black"
+
     def _get_annotations(self, data: DataFrame, x: str, y: str):
         """Create annotations for each peak. Return lists of texts, x and y locations and colors."""
 
         if self.annotation_color is None:
-            data["annotation_color"] = "black"
+            data["annotation_color"] = (
+                self._get_peak_matched_annotation_colors(data)
+                if self.annotation_match_peak_color
+                else "black"
+            )
 
         annotation_color_column = (
             "annotation_color"
@@ -1065,39 +1106,8 @@ class SpectrumPlot(BaseMSPlot, ABC):
         )
 
     def _get_ion_color_annotation(self, ion_annotations: str) -> str:
-        """Retrieve the color associated with a specific ion annotation from a predefined colormap."""
-        colormap = {
-            "a": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.PURPLE],
-            "b": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.BLUE],
-            "c": ColorGenerator.color_blind_friendly_map[
-                ColorGenerator.Colors.LIGHTBLUE
-            ],
-            "x": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.YELLOW],
-            "y": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.RED],
-            "z": ColorGenerator.color_blind_friendly_map[ColorGenerator.Colors.ORANGE],
-        }
-
-        def get_ion_color(ion):
-            if isinstance(ion, str):
-                for key in colormap.keys():
-                    # Exact matches
-                    if ion == key:
-                        return colormap[key]
-                    # Fragment ions via regex
-                    ## Check if ion format is a1+, a1-, etc. or if it's a1^1, a1^2, etc.
-                    if re.search(r"^[abcxyz]{1}[0-9]*[+-]$", ion):
-                        x = re.search(r"^[abcxyz]{1}[0-9]*[+-]$", ion)
-                    elif re.search(r"^[abcxyz]{1}[0-9]*\^[0-9]*$", ion):
-                        x = re.search(r"^[abcxyz]{1}[0-9]*\^[0-9]*$", ion)
-                    else:
-                        x = None
-                    if x:
-                        return colormap[ion[0]]
-            return ColorGenerator.color_blind_friendly_map[
-                ColorGenerator.Colors.DARKGRAY
-            ]
-
-        return [get_ion_color(ion) for ion in ion_annotations]
+        """Retrieve the color associated with each ion annotation from the colormap."""
+        return [_ion_color(ion) for ion in ion_annotations]
 
     def to_line(self, x, y):
         x = repeat(x, 3)
@@ -1125,8 +1135,15 @@ class SpectrumPlot(BaseMSPlot, ABC):
         else:
             dfs = []
             hover_data_list = []
-            # Track the original indices for each group to reorder hover data
-            for name, df in data.groupby(self.by, sort=False):
+            # Group on the same text values the line renderers use (BasePlot
+            # turns the by column into strings) and sort them, which is the
+            # order the matplotlib line renderer draws groups in. The peak
+            # colours are generated from this data, so they then line up with
+            # their groups in every backend, also for categorical or numeric
+            # columns, whose own sort order can differ from the text order.
+            data[self.by] = data[self.by].astype(pd.StringDtype())
+            # Track the original indices for each group to reorder hover data.
+            for name, df in data.groupby(self.by, sort=True):
                 x_data, y_data = self.to_line(df[x], df[y])
                 dfs.append(DataFrame({x: x_data, y: y_data, self.by: name}))
                 if custom_hover_data is not None:
@@ -1148,13 +1165,10 @@ class SpectrumPlot(BaseMSPlot, ABC):
             y: The column name for y-axis (intensity).
 
         Returns:
-            Tuple of (tooltips, custom_hover_data) for the spectrum.
+            Tuple of (tooltips, custom_hover_data) for the spectrum. The rows of
+            custom_hover_data follow the row order of ``spectrum``;
+            ``convert_for_line_plots`` does the grouping by ``by``.
         """
-
-        # Need to group data in correct order for tooltips
-        if self.by is not None:
-            grouped = spectrum.groupby(self.by, sort=False)
-            spectrum = concat([group for _, group in grouped], ignore_index=True)
 
         # Hover tooltips with m/z, intensity and optional information
         entries = {"m/z": x, "intensity": y}
@@ -1270,6 +1284,20 @@ class PeakMapPlot(BaseMSPlot, ABC):
         )
         return grouped
 
+    def _integrate_marginal_data(self, group_cols: List[str]) -> DataFrame:
+        """Add up the intensities along one axis for a marginal plot.
+
+        With z_log_scale, prepare_data stores log1p(intensity) in the z column so the
+        colours of the main plot spread out. The marginals should show the real
+        intensities, so undo the log before adding them up.
+        """
+        data = self.data
+        if self.z_log_scale:
+            # work on a copy so the main plot keeps its log-scaled values
+            data = data.copy()
+            data[self.z] = expm1(data[self.z])
+        return self._integrate_data_along_dim(data, group_cols, self.z)
+
     @abstractmethod
     def create_main_plot(self, canvas=None):
         pass
@@ -1290,7 +1318,7 @@ class PeakMapPlot(BaseMSPlot, ABC):
         if self.by is not None:
             group_cols.append(self.by)
 
-        x_data = self._integrate_data_along_dim(self.data, group_cols, self.z)
+        x_data = self._integrate_marginal_data(group_cols)
 
         if self.x_kind in ["chromatogram", "mobilogram"]:
             x_plot_obj = self.get_line_renderer(
@@ -1325,7 +1353,7 @@ class PeakMapPlot(BaseMSPlot, ABC):
         if self.by is not None:
             group_cols.append(self.by)
 
-        y_data = self._integrate_data_along_dim(self.data, group_cols, self.z)
+        y_data = self._integrate_marginal_data(group_cols)
 
         if self.y_kind in ["chromatogram", "mobilogram"]:
             y_plot_obj = self.get_line_renderer(

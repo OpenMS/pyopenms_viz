@@ -8,80 +8,76 @@ accessible-pygments==0.0.5
     # via pydata-sphinx-theme
 alabaster==1.0.0
     # via sphinx
-asttokens==3.0.1
+asttokens==3.0.2
     # via stack-data
 attrs==25.4.0
     # via
     #   jsonschema
     #   referencing
-babel==2.17.0
+babel==2.19.0
     # via
     #   pydata-sphinx-theme
     #   sphinx
-beautifulsoup4==4.14.3
+beautifulsoup4==4.15.0
     # via
     #   nbconvert
     #   pydata-sphinx-theme
-bleach[css]==6.3.0
+bleach[css]==6.4.0
     # via nbconvert
-bokeh==3.10.1
+bokeh==3.10.2
     # via pyopenms_viz (pyproject.toml)
 cairocffi==1.7.1
     # via cairosvg
 cairosvg==2.9.1
     # via pyopenms_viz (pyproject.toml)
-certifi==2026.1.4
+certifi==2026.11.20
     # via requests
-cffi==2.0.0
+cffi==2.1.1
     # via cairocffi
-charset-normalizer==3.4.4
+charset-normalizer==3.5.3
     # via requests
 comm==0.2.3
     # via ipykernel
-contourpy==1.3.2
-    # via
-    #   bokeh
-    #   matplotlib
-cssselect2==0.8.0
+contourpy==1.4.0
+    # via matplotlib
+cssselect2==0.10.1
     # via cairosvg
 cycler==0.12.1
     # via matplotlib
-debugpy==1.8.22
+debugpy==1.8.23
     # via ipykernel
-decorator==5.3.1
-    # via ipython
 defusedxml==0.7.1
     # via
     #   cairosvg
     #   nbconvert
-docstring-parser==0.17.0
+docstring-parser==0.18.0
     # via pyopenms_viz (pyproject.toml)
 docutils==0.21.2
     # via
     #   nbsphinx
     #   pydata-sphinx-theme
     #   sphinx
-executing==2.2.1
+executing==2.3.0
     # via stack-data
-fastjsonschema==2.21.2
+fastjsonschema==2.22.3
     # via nbformat
-fonttools==4.63.0
+fonttools==4.69.1
     # via matplotlib
-idna==3.11
+idna==3.22
     # via requests
-imagesize==1.4.1
+imagesize==2.0.1
     # via sphinx
 iniconfig==2.3.1
     # via pytest
 ipykernel==7.4.0
     # via pyopenms_viz (pyproject.toml)
-ipython==9.18.1
+ipython==9.19.1
     # via
     #   ipykernel
     #   pyopenms_viz (pyproject.toml)
-ipython-pygments-lexers==1.1.1
+ipython-pygments-lexers==1.2.0
     # via ipython
-jedi==0.20.1
+jedi==0.20.2
     # via ipython
 jinja2==3.1.6
     # via
@@ -106,27 +102,29 @@ jupyter-core==5.9.1
     #   nbformat
 jupyterlab-pygments==0.3.0
     # via nbconvert
-kiwisolver==1.5.0
+kiwisolver==1.5.1
     # via matplotlib
-markupsafe==3.0.3
+lxml==6.2.1
+    # via psims
+markupsafe==3.0.4
     # via
     #   jinja2
     #   nbconvert
-matplotlib==3.10.9
+matplotlib==3.11.2
     # via pyopenms_viz (pyproject.toml)
 matplotlib-inline==0.2.2
     # via
     #   ipykernel
     #   ipython
-mistune==3.2.0
+mistune==3.4.0
     # via nbconvert
-narwhals==2.28.0
+narwhals==2.30.0
     # via
     #   bokeh
     #   plotly
 nbclient==0.11.0
     # via nbconvert
-nbconvert==7.17.2
+nbconvert==7.18.0
     # via nbsphinx
 nbformat==5.11.1
     # via
@@ -135,14 +133,15 @@ nbformat==5.11.1
     #   nbsphinx
 nbsphinx==0.9.8
     # via pyopenms_viz (pyproject.toml)
-nest-asyncio==1.6.0
+nest-asyncio2==1.7.4
     # via ipykernel
-numpy==2.5.4
+numpy==2.5.5
     # via
     #   bokeh
     #   contourpy
     #   matplotlib
     #   pandas
+    #   psims
     #   pymzml
     #   rdkit
 packaging==25.0
@@ -155,12 +154,10 @@ packaging==25.0
     #   pytest
     #   sphinx
 pandas==2.3.3
-    # via
-    #   bokeh
-    #   pyopenms_viz (pyproject.toml)
+    # via pyopenms_viz (pyproject.toml)
 pandocfilters==1.5.1
     # via nbconvert
-parso==0.8.7
+parso==0.8.8
     # via jedi
 pexpect==4.9.0
     # via ipython
@@ -171,25 +168,27 @@ pillow==12.1.1
     #   matplotlib
     #   rdkit
     #   sphinx-gallery
-platformdirs==4.14.5
+platformdirs==4.16.0
     # via jupyter-core
-plotly==7.1.0
+plotly==7.2.0
     # via pyopenms_viz (pyproject.toml)
 pluggy==1.7.0
     # via pytest
 prompt-toolkit==3.0.53
     # via ipython
+psims==1.4.0
+    # via pyopenms_viz (pyproject.toml)
 psutil==7.2.2
-    # via ipykernel
+    # via ipython
 ptyprocess==0.7.0
     # via pexpect
-pure-eval==0.2.3
+pure-eval==0.2.4
     # via stack-data
-pycparser==3.0
+pycparser==3.12
     # via cffi
-pydata-sphinx-theme==0.16.1
+pydata-sphinx-theme==0.25.0
     # via pyopenms_viz (pyproject.toml)
-pygments==2.19.2
+pygments==2.21.0
     # via
     #   accessible-pygments
     #   ipython
@@ -200,7 +199,7 @@ pygments==2.19.2
     #   sphinx
 pymzml==2.6.1
     # via pyopenms_viz (pyproject.toml)
-pyparsing==3.3.2
+pyparsing==3.3.4
     # via matplotlib
 pytest==9.2.0
     # via
@@ -213,21 +212,21 @@ python-dateutil==2.9.0.post0
     #   pandas
 pytz==2025.2
     # via pandas
-pyyaml==6.0.3
+pyyaml==6.0.5
     # via bokeh
 pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
-rdkit==2026.9.1
+rdkit==2026.9.3
     # via pyopenms_viz (pyproject.toml)
 referencing==0.37.0
     # via
     #   jsonschema
     #   jsonschema-specifications
-regex==2026.1.15
+regex==2026.12.19
     # via pymzml
-requests==2.32.5
+requests==2.34.2
     # via sphinx
 roman-numerals==4.1.0
     # via sphinx
@@ -236,12 +235,14 @@ rpds-py==0.30.0
     #   jsonschema
     #   referencing
 six==1.17.0
-    # via python-dateutil
-snowballstemmer==3.0.1
+    # via
+    #   psims
+    #   python-dateutil
+snowballstemmer==3.2.1
     # via sphinx
 soupsieve==2.8.3
     # via beautifulsoup4
-sphinx==9.0.4
+sphinx==9.1.1
     # via
     #   nbsphinx
     #   pydata-sphinx-theme
@@ -250,7 +251,7 @@ sphinx==9.0.4
     #   sphinx-gallery
 sphinx-copybutton==0.5.2
     # via pyopenms_viz (pyproject.toml)
-sphinx-gallery==0.20.0
+sphinx-gallery==0.22.1
     # via pyopenms_viz (pyproject.toml)
 sphinxcontrib-applehelp==2.0.0
     # via sphinx
@@ -258,12 +259,14 @@ sphinxcontrib-devhelp==2.0.0
     # via sphinx
 sphinxcontrib-htmlhelp==2.1.0
     # via sphinx
-sphinxcontrib-jsmath==1.0.1
+sphinxcontrib-jsmath==2.0.0
     # via sphinx
 sphinxcontrib-qthelp==2.0.0
     # via sphinx
 sphinxcontrib-serializinghtml==2.0.0
     # via sphinx
+sqlalchemy==2.1.10
+    # via psims
 stack-data==0.6.3
     # via ipython
 syrupy==6.1.1
@@ -273,7 +276,7 @@ tinycss2==1.4.0
     #   bleach
     #   cairosvg
     #   cssselect2
-tornado==6.6
+tornado==6.6.2
     # via
     #   bokeh
     #   ipykernel
@@ -289,18 +292,20 @@ traitlets==5.16.1
     #   nbconvert
     #   nbformat
     #   nbsphinx
-typing-extensions==4.15.0
+typing-extensions==4.16.0
     # via
     #   beautifulsoup4
+    #   jupyter-client
     #   pydata-sphinx-theme
     #   referencing
+    #   sqlalchemy
 tzdata==2025.3
     # via pandas
-urllib3==2.6.3
+urllib3==2.8.1
     # via requests
-wcwidth==0.9.4
+wcwidth==0.9.6
     # via prompt-toolkit
-webencodings==0.5.1
+webencodings==0.6.1
     # via
     #   bleach
     #   cssselect2
