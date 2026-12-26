@@ -11,33 +11,10 @@ try:
 except ImportError:
     pass  # optional, tests that need it are skipped
 
-def find_git_directory(start_path):
-    """Find the full path to the nearest '.git' directory by climbing up the directory tree.
-
-    Args:
-        start_path (str or Path, optional): The starting path for the search. If not provided,
-            the current working directory is used.
-
-    Returns:
-        Path or None: The full path to the '.git' directory if found, or None if not found.
-    """
-    # If start_path is not provided, use the current working directory
-    start_path = Path(start_path)
-    # Iterate through parent directories until .git is found
-    current_path = start_path
-    while current_path:
-        git_path = current_path / ".git"
-        if git_path.is_dir():
-            return git_path.resolve()
-        current_path = current_path.parent
-
-    # If .git is not found in any parent directory, return None
-    return None
-
-
 @pytest.fixture
 def test_path():
-    return find_git_directory(Path(__file__).resolve()).parent / "test" / "test_data"
+    # the test data sits next to this file in checkouts, worktrees and source archives
+    return Path(__file__).resolve().parent / "test_data"
 
 
 @pytest.fixture

@@ -15,24 +15,15 @@ __version__ = "1.0.1"
 
 
 def TEST_DATA_PATH():
-    """Find the full path to the nearest '.git' directory by climbing up the directory tree.
+    """Find test/test_data in the current working directory or one of its parents.
 
-    Args:
-        start_path (str or Path, optional): The starting path for the search. If not provided,
-            the current working directory is used.
-
-    Returns:
-        Path or None: The full path to the '.git' directory if found, or None if not found.
+    Raises:
+        ValueError: If the directory is not found.
     """
-    # If start_path is not provided, use the current working directory
-    start_path = Path.cwd()
-    # Iterate through parent directories until .git is found
-    current_path = start_path
-    while current_path:
-        git_path = current_path / "test" / "test_data"
-        if git_path.is_dir():
-            return git_path.resolve()
-        current_path = current_path.parent
+    for folder in [Path.cwd(), *Path.cwd().parents]:
+        test_data = folder / "test" / "test_data"
+        if test_data.is_dir():
+            return test_data.resolve()
 
     raise ValueError("Could not find the test directory.")
 
