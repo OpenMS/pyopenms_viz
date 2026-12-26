@@ -212,6 +212,7 @@ def test_spectrum_peak_colors_match_categorical_ions():
 
 # New tests for plot_spectrum function
 def test_plot_spectrum_basic(spectrum_data):
+    pytest.importorskip("matplotlib")
     fig = oms_viz.plot_spectrum(
         spectrum_data, 
         x='mz', 
@@ -221,6 +222,7 @@ def test_plot_spectrum_basic(spectrum_data):
     assert fig is not None
 
 def test_plot_spectrum_missing_x(spectrum_data):
+    pytest.importorskip("matplotlib")
     with pytest.raises(TypeError):
         oms_viz.plot_spectrum(
             spectrum_data, 
@@ -238,6 +240,7 @@ def test_plot_spectrum_invalid_backend(spectrum_data):
         )
 
 def test_plot_spectrum_empty_data():
+    pytest.importorskip("matplotlib")
     with pytest.raises(ValueError):
         oms_viz.plot_spectrum(
             pd.DataFrame(), 
@@ -288,6 +291,43 @@ def test_mirror_spectrum_hover_matches_peaks_when_unsorted(group_kwargs):
                 continue
             assert hover[0] == x
             if y != 0:  # the other point of each peak line sits on the baseline
-                assert hover[1] == y
+                # reference peaks are drawn below the axis, but the hover shows
+                # their real (positive) intensity
+                assert hover[1] == abs(y)
                 checked_reference = checked_reference or y < 0
     assert checked_reference, "no reference peaks were checked"
+
+
+@pytest.mark.parametrize("group_kwargs", [{}, {"by": "color"}], ids=["no_group", "by"])
+def test_mirror_spectrum_hover_shows_positive_reference_intensity(group_kwargs):
+    """The reference spectrum is plotted with negative y values, but its hover
+    data must show the original intensities."""
+    if pd.options.plotting.backend != "ms_plotly":
+        pytest.skip("hover data is only checked for the plotly backend")
+
+    exp = pd.DataFrame(
+        {"mz": [300.0, 400.0], "intensity": [100, 60], "color": ["a", "b"]}
+    )
+    ref = pd.DataFrame(
+        {"mz": [350.0, 450.0], "intensity": [50, 80], "color": ["a", "b"]}
+    )
+
+    fig = exp.plot(
+        x="mz",
+        y="intensity",
+        kind="spectrum",
+        reference_spectrum=ref,
+        mirror_spectrum=True,
+        show_plot=False,
+        **group_kwargs,
+    )
+
+    reference_hover = {}
+    for trace in fig.data:
+        if trace.customdata is None:
+            continue
+        for y, hover in zip(trace.y, trace.customdata):
+            if y is not None and y < 0:
+                reference_hover[hover[0]] = hover[1]
+                assert y == -hover[1]  # plotted position is unchanged
+    assert reference_hover == {350.0: 50, 450.0: 80}

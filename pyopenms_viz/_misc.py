@@ -4,8 +4,28 @@ from enum import Enum, auto
 from itertools import cycle
 from typing import Literal
 
-import matplotlib.pyplot as plt
 import numpy as np
+
+# matplotlib's "Dark2" colours, the default annotation colormap. Kept here so the
+# plotly and bokeh backends can use the default without matplotlib installed.
+_DARK2_COLORS = [
+    "#1B9E77",
+    "#D95F02",
+    "#7570B3",
+    "#E7298A",
+    "#66A61E",
+    "#E6AB02",
+    "#A6761D",
+    "#666666",
+]
+
+
+def _sample_dark2(n: int) -> list:
+    """Same colours as matplotlib's ``get_cmap("Dark2", n)(np.linspace(0, 1, n))``."""
+    # same arithmetic as matplotlib's ListedColormap lookup, so rounding matches too
+    n_colors = len(_DARK2_COLORS)
+    idx = (np.linspace(0, 1, n) * n_colors).astype(int)
+    return [_DARK2_COLORS[i] for i in np.minimum(idx, n_colors - 1)]
 
 
 class ColorGenerator:
@@ -62,7 +82,16 @@ class ColorGenerator:
             if isinstance(colormap, str):
                 if colormap.lower() == "grayscale":
                     colors = self._get_n_grayscale_colors(n)
+                elif colormap == "Dark2" and n is not None:
+                    colors = _sample_dark2(n)
                 else:
+                    try:
+                        import matplotlib.pyplot as plt
+                    except ImportError as e:
+                        raise ImportError(
+                            f"The colormap {colormap!r} needs matplotlib. Install it "
+                            "with `pip install pyopenms_viz[matplotlib]`."
+                        ) from e
                     cmap = plt.get_cmap(colormap, n)
                     colors = cmap(np.linspace(0, 1, n))
                     colors = [

@@ -30,6 +30,7 @@ def test_mobilogram_plot(featureMap_data, snapshot, kwargs):
 
 # New tests for plot_mobilogram function
 def test_plot_mobilogram_basic(featureMap_data):
+    pytest.importorskip("matplotlib")
     fig = oms_viz.plot_mobilogram(
         featureMap_data, 
         x='im', 
@@ -39,6 +40,7 @@ def test_plot_mobilogram_basic(featureMap_data):
     assert fig is not None
 
 def test_plot_mobilogram_missing_y(featureMap_data):
+    pytest.importorskip("matplotlib")
     with pytest.raises(TypeError):
         oms_viz.plot_mobilogram(
             featureMap_data, 
@@ -56,6 +58,7 @@ def test_plot_mobilogram_invalid_backend(featureMap_data):
         )
 
 def test_plot_mobilogram_empty_data():
+    pytest.importorskip("matplotlib")
     with pytest.raises(ValueError):
         oms_viz.plot_mobilogram(
             pd.DataFrame(), 
