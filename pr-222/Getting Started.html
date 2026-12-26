@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -27,13 +26,13 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9b4a1398" />
-    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -41,48 +40,57 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9b4a1398" />
   
   <!-- So that users can add custom icons -->
-  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=29deb60e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'Getting Started';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/OpenMS/pyopenms-docs/master/docs/source/_static/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.0.1local';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="_static/pyOpenMSviz_logo_color.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Parameters" href="Parameters/Parameters.html" />
     <link rel="prev" title="Installation" href="Installation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -108,9 +116,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -158,7 +166,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Getting Started
   </a>
 </li>
@@ -184,23 +192,13 @@
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="API.html">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="API.html">
     API
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -212,11 +210,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
         <div class="navbar-item"><ul class="navbar-icon-links"
     aria-label="Icon Links">
@@ -229,8 +234,7 @@
           
           
           
-          <a href="https://github.com/OpenMS/pyopenms_viz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/OpenMS/pyopenms_viz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -241,8 +245,7 @@
           
           
           
-          <a href="https://pypi.org/project/pyopenms-viz" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="pypi fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">PyPI</span></a>
+          <a href="https://pypi.org/project/pyopenms-viz" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="pypi fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
         <li class="nav-item">
             
@@ -266,7 +269,7 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -280,7 +283,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -304,7 +307,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Getting Started
   </a>
 </li>
@@ -349,11 +352,18 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
           <div class="navbar-item"><ul class="navbar-icon-links"
     aria-label="Icon Links">
@@ -366,8 +376,7 @@
           
           
           
-          <a href="https://github.com/OpenMS/pyopenms_viz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/OpenMS/pyopenms_viz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -378,8 +387,7 @@
           
           
           
-          <a href="https://pypi.org/project/pyopenms-viz" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="pypi fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">PyPI</span></a>
+          <a href="https://pypi.org/project/pyopenms-viz" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="pypi fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
         </li>
         <li class="nav-item">
             
@@ -418,6 +426,7 @@
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form></div>
         <div class="sidebar-primary-item">
+
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
@@ -457,7 +466,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Getting Started</span></li>
@@ -498,7 +507,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span>pyopenms<span class="w"> </span>alphatims<span class="w"> </span>--quiet
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyopenms&gt;=3.6"</span><span class="w"> </span>alphatims<span class="w"> </span>--quiet
 <span class="o">!</span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">pandas</span><span class="o">==</span><span class="m">2</span>.1.4<span class="w"> </span>--quiet<span class="w"> </span>#<span class="w"> </span>this<span class="w"> </span>version<span class="w"> </span>avoids<span class="w"> </span>warning<span class="w"> </span>messages<span class="w"> </span>with<span class="w"> </span>alphatims
 </pre></div>
 </div>
@@ -622,12 +631,12 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlretrieve</span>
 
-<span class="n">gh</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/OpenMS/pyopenms-docs/master&quot;</span>
+<span class="n">gh</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/OpenMS/pyopenms-docs/master"</span>
 <span class="n">urlretrieve</span><span class="p">(</span>
-       <span class="n">gh</span> <span class="o">+</span> <span class="s2">&quot;/src/data/PrecursorPurity_input.mzML&quot;</span><span class="p">,</span> <span class="s2">&quot;test.mzML&quot;</span>
+       <span class="n">gh</span> <span class="o">+</span> <span class="s2">"/src/data/PrecursorPurity_input.mzML"</span><span class="p">,</span> <span class="s2">"test.mzML"</span>
    <span class="p">)</span>
 <span class="n">urlretrieve</span><span class="p">(</span>
-       <span class="n">gh</span> <span class="o">+</span> <span class="s2">&quot;/src/data/YIC(Carbamidomethyl)DNQDTISSK.mzML&quot;</span><span class="p">,</span> <span class="s2">&quot;YIC(Carbamidomethyl)DNQDTISSK.mzML&quot;</span>
+       <span class="n">gh</span> <span class="o">+</span> <span class="s2">"/src/data/YIC(Carbamidomethyl)DNQDTISSK.mzML"</span><span class="p">,</span> <span class="s2">"YIC(Carbamidomethyl)DNQDTISSK.mzML"</span>
    <span class="p">)</span>
 </pre></div>
 </div>
@@ -653,13 +662,13 @@
 
 <span class="c1"># Load the raw mass spectrometry data</span>
 <span class="n">exp</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">MSExperiment</span><span class="p">()</span>
-<span class="n">oms</span><span class="o">.</span><span class="n">MzMLFile</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;YIC(Carbamidomethyl)DNQDTISSK.mzML&quot;</span><span class="p">,</span> <span class="n">exp</span><span class="p">)</span>
+<span class="n">oms</span><span class="o">.</span><span class="n">MzMLFile</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"YIC(Carbamidomethyl)DNQDTISSK.mzML"</span><span class="p">,</span> <span class="n">exp</span><span class="p">)</span>
 
 <span class="c1"># Fetch the first spectrum</span>
 <span class="n">spectrum</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">MSSpectrum</span><span class="p">(</span><span class="n">exp</span><span class="o">.</span><span class="n">getSpectrum</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
 
 <span class="c1"># Export the spectrum to a pandas dataframe</span>
-<span class="n">spectrum_df</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">get_df</span><span class="p">()</span>
+<span class="n">spectrum_df</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 <span class="n">spectrum_df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -819,7 +828,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1206,7 +1215,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_matplotlib&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_matplotlib'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1227,13 +1236,13 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">)</span>
 
 <span class="c1">#spectrum_df.plot(grid=False, **base_kwargs) # no grid</span>
 
 <span class="c1">#spectrum_df.plot(relative_intensity=False, **base_kwargs) # relative intensity</span>
 
-<span class="c1">#spectrum_df.plot(xlabel=&#39;m/z&#39;, **base_kwargs) # change x label</span>
+<span class="c1">#spectrum_df.plot(xlabel='m/z', **base_kwargs) # change x label</span>
 </pre></div>
 </div>
 </div>
@@ -1245,7 +1254,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">)</span>
 
 
 <span class="c1">#spectrum_df.plot(bin_peaks=False, **base_kwargs) # no binning of peaks</span>
@@ -1641,10 +1650,10 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="c1"># Save plot in matplotlib axes object</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_matplotlib&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span> <span class="n">relative_intensity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_matplotlib'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span> <span class="n">relative_intensity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="c1"># add a custom text annotation</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">&quot;a custom annotation&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"a custom annotation"</span><span class="p">)</span>
 
 <span class="c1"># display plot</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1666,18 +1675,18 @@ var element = document.currentScript.previousSibling.previousSibling;
 <li><p>For matplotlib, you can use <code class="docutils literal notranslate"><span class="pre">plt.savefig()</span></code>. For more information on saving matplotlib plots, see <a class="reference external" href="https://matplotlib.org/stable/users/explain/figure/figure_intro.html#saving-figures">here</a>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;spectrum&quot;</span><span class="p">,</span>
-    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;mz&quot;</span><span class="p">,</span>
-    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span>
-    <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;ms_matplotlib&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">"spectrum"</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="s2">"mz"</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span>
+    <span class="n">backend</span><span class="o">=</span><span class="s2">"ms_matplotlib"</span><span class="p">,</span>
     <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 <span class="c1"># Save a png file</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">&#39;spectrum.png&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'spectrum.png'</span><span class="p">)</span>
 <span class="c1"># Save an svg file</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">&#39;spectrum.svg&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'spectrum.svg'</span><span class="p">)</span>
 <span class="c1"># Save a pdf file</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">&#39;spectrum.pdf&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'spectrum.pdf'</span><span class="p">)</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -1685,28 +1694,28 @@ var element = document.currentScript.previousSibling.previousSibling;
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">output_file</span>
 <span class="n">p</span> <span class="o">=</span> <span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;spectrum&quot;</span><span class="p">,</span>
-    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;mz&quot;</span><span class="p">,</span>
-    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span>
-    <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;ms_bokeh&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">"spectrum"</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="s2">"mz"</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span>
+    <span class="n">backend</span><span class="o">=</span><span class="s2">"ms_bokeh"</span><span class="p">,</span>
     <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 <span class="c1"># Save a html file</span>
-<span class="n">output_file</span><span class="p">(</span><span class="s2">&quot;spectrum.html&quot;</span><span class="p">)</span>
+<span class="n">output_file</span><span class="p">(</span><span class="s2">"spectrum.html"</span><span class="p">)</span>
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>For plotly, you can use <code class="docutils literal notranslate"><span class="pre">fig.write_html()</span></code> method to save an html file of the interactive plot. To save a static plot you can use the tool bar in the interactive plot to save the plot as a png/svg/pdf. Or you can use the <code class="docutils literal notranslate"><span class="pre">write_image</span></code> method. However, this requires additional dependencies: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-U</span> <span class="pre">kaleido</span></code>. For more information on saving plotly plots see <a class="reference external" href="https://plotly.com/python/static-image-export/">here</a>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;spectrum&quot;</span><span class="p">,</span>
-    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;mz&quot;</span><span class="p">,</span>
-    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span>
-    <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;ms_plotly&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="s2">"spectrum"</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="s2">"mz"</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span>
+    <span class="n">backend</span><span class="o">=</span><span class="s2">"ms_plotly"</span><span class="p">,</span>
     <span class="n">show_plot</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 <span class="c1"># Save a html file</span>
-<span class="n">p</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">&quot;spectrum.html&quot;</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"spectrum.html"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1725,14 +1734,14 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate theoretical spectrum</span>
 <span class="n">tsg</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">TheoreticalSpectrumGenerator</span><span class="p">()</span>
 <span class="n">theo_spec</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">MSSpectrum</span><span class="p">()</span>
-<span class="n">peptide</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">AASequence</span><span class="o">.</span><span class="n">fromString</span><span class="p">(</span><span class="s2">&quot;YIC(Carbamidomethyl)DNQDTISSK&quot;</span><span class="p">)</span>
+<span class="n">peptide</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">AASequence</span><span class="o">.</span><span class="n">fromString</span><span class="p">(</span><span class="s2">"YIC(Carbamidomethyl)DNQDTISSK"</span><span class="p">)</span>
 <span class="n">p</span> <span class="o">=</span> <span class="n">tsg</span><span class="o">.</span><span class="n">getParameters</span><span class="p">()</span>
-<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">&quot;add_y_ions&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span>
-<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">&quot;add_b_ions&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span>
-<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">&quot;add_metainfo&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">"add_y_ions"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">"add_b_ions"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">"add_metainfo"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
 <span class="n">tsg</span><span class="o">.</span><span class="n">setParameters</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="n">tsg</span><span class="o">.</span><span class="n">getSpectrum</span><span class="p">(</span><span class="n">theo_spec</span><span class="p">,</span> <span class="n">peptide</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">theo_spec_df</span> <span class="o">=</span> <span class="n">theo_spec</span><span class="o">.</span><span class="n">get_df</span><span class="p">()</span>
+<span class="n">theo_spec_df</span> <span class="o">=</span> <span class="n">theo_spec</span><span class="o">.</span><span class="n">to_df</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1744,13 +1753,13 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span>
-                 <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span>
-                 <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span>
-                 <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span>
+                 <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span>
+                 <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span>
+                 <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span>
                  <span class="n">annotate_top_n_peaks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                  <span class="n">reference_spectrum</span><span class="o">=</span><span class="n">theo_spec_df</span><span class="p">,</span>
-                 <span class="n">title</span><span class="o">=</span><span class="s1">&#39;Peptide YIC(Carbamidomethyl)DNQDTISSK&#39;</span><span class="p">,</span>
+                 <span class="n">title</span><span class="o">=</span><span class="s1">'Peptide YIC(Carbamidomethyl)DNQDTISSK'</span><span class="p">,</span>
                  <span class="n">title_font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
                  <span class="n">mirror_spectrum</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
@@ -2142,15 +2151,14 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alignment</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">spa</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">SpectrumAlignment</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spa</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">SpectrumAlignment</span><span class="p">()</span>
 <span class="n">p</span> <span class="o">=</span> <span class="n">spa</span><span class="o">.</span><span class="n">getParameters</span><span class="p">()</span>
 <span class="c1"># use 0.5 Da tolerance for m/z (Note: for high-resolution data we could also use ppm by setting the is_relative_tolerance value to true)</span>
-<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">&quot;tolerance&quot;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
-<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">&quot;is_relative_tolerance&quot;</span><span class="p">,</span> <span class="s2">&quot;false&quot;</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">"tolerance"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s2">"is_relative_tolerance"</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">)</span>
 <span class="n">spa</span><span class="o">.</span><span class="n">setParameters</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="c1"># align both spectra</span>
-<span class="n">spa</span><span class="o">.</span><span class="n">getSpectrumAlignment</span><span class="p">(</span><span class="n">alignment</span><span class="p">,</span> <span class="n">theo_spec</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">)</span>
+<span class="n">alignment</span> <span class="o">=</span> <span class="n">spa</span><span class="o">.</span><span class="n">getSpectrumAlignment</span><span class="p">(</span><span class="n">theo_spec</span><span class="p">,</span> <span class="n">spectrum</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2160,7 +2168,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">theo_spec_idx</span><span class="p">,</span> <span class="n">exp_spec_idx</span> <span class="ow">in</span> <span class="n">alignment</span><span class="p">:</span>
-    <span class="n">spectrum_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">exp_spec_idx</span><span class="p">,</span> <span class="s1">&#39;ion_annotation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">theo_spec_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">theo_spec_idx</span><span class="p">,</span> <span class="s1">&#39;ion_annotation&#39;</span><span class="p">]</span>
+    <span class="n">spectrum_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">exp_spec_idx</span><span class="p">,</span> <span class="s1">'ion_annotation'</span><span class="p">]</span> <span class="o">=</span> <span class="n">theo_spec_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">theo_spec_idx</span><span class="p">,</span> <span class="s1">'ion_annotation'</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -2169,13 +2177,13 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span>
-                 <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span>
-                 <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span>
-                 <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span>
+                 <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span>
+                 <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span>
+                 <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span>
                  <span class="n">annotate_top_n_peaks</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                 <span class="n">ion_annotation</span><span class="o">=</span><span class="s1">&#39;ion_annotation&#39;</span><span class="p">,</span>
-                 <span class="n">title</span><span class="o">=</span><span class="s1">&#39;Peptide YIC(Carbamidomethyl)DNQDTISSK&#39;</span><span class="p">,</span>
+                 <span class="n">ion_annotation</span><span class="o">=</span><span class="s1">'ion_annotation'</span><span class="p">,</span>
+                 <span class="n">title</span><span class="o">=</span><span class="s1">'Peptide YIC(Carbamidomethyl)DNQDTISSK'</span><span class="p">,</span>
                  <span class="n">title_font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -2563,13 +2571,13 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;spectrum&#39;</span><span class="p">,</span>
-                 <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span>
-                 <span class="n">x</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span>
-                 <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spectrum_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'spectrum'</span><span class="p">,</span>
+                 <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span>
+                 <span class="n">x</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span>
+                 <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span>
                  <span class="n">annotate_top_n_peaks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                 <span class="n">ion_annotation</span><span class="o">=</span><span class="s1">&#39;ion_annotation&#39;</span><span class="p">,</span>
-                 <span class="n">title</span><span class="o">=</span><span class="s1">&#39;Peptide YIC(Carbamidomethyl)DNQDTISSK&#39;</span><span class="p">,</span>
+                 <span class="n">ion_annotation</span><span class="o">=</span><span class="s1">'ion_annotation'</span><span class="p">,</span>
+                 <span class="n">title</span><span class="o">=</span><span class="s1">'Peptide YIC(Carbamidomethyl)DNQDTISSK'</span><span class="p">,</span>
                  <span class="n">title_font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
                  <span class="n">legend_config</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
                  <span class="n">mirror_spectrum</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -2966,15 +2974,15 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gh</span> <span class="o">=</span> <span class="s2">&quot;https://raw.githubusercontent.com/OpenMS/pyopenms-docs/master&quot;</span>
-<span class="n">urlretrieve</span><span class="p">(</span><span class="n">gh</span> <span class="o">+</span> <span class="s2">&quot;/src/data/FeatureFinderMetaboIdent_1_input.mzML&quot;</span><span class="p">,</span> <span class="s2">&quot;test.mzML&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gh</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/OpenMS/pyopenms-docs/master"</span>
+<span class="n">urlretrieve</span><span class="p">(</span><span class="n">gh</span> <span class="o">+</span> <span class="s2">"/src/data/FeatureFinderMetaboIdent_1_input.mzML"</span><span class="p">,</span> <span class="s2">"test.mzML"</span><span class="p">)</span>
 
 <span class="c1"># open .mzML file using pyopenms</span>
 <span class="n">exp</span> <span class="o">=</span> <span class="n">oms</span><span class="o">.</span><span class="n">MSExperiment</span><span class="p">()</span>
-<span class="n">oms</span><span class="o">.</span><span class="n">MzMLFile</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;test.mzML&quot;</span><span class="p">,</span> <span class="n">exp</span><span class="p">)</span>
+<span class="n">oms</span><span class="o">.</span><span class="n">MzMLFile</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"test.mzML"</span><span class="p">,</span> <span class="n">exp</span><span class="p">)</span>
 
 <span class="c1"># convert pyopenms object to pandas dataframe</span>
-<span class="n">exp_df</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">get_df</span><span class="p">(</span><span class="n">long</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">exp_df</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">to_df</span><span class="p">(</span><span class="n">long_format</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">exp_df</span>
 </pre></div>
 </div>
@@ -3095,7 +3103,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3155,7 +3163,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#from bokeh.io import output_notebook</span>
 <span class="c1">#output_notebook()</span>
-<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 
 <span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">z_log_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
 </pre></div>
@@ -3219,7 +3227,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example 1: Low binning (faster rendering, lower detail)</span>
 
-<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 
 <span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">num_x_bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">num_y_bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
 </pre></div>
@@ -3273,7 +3281,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example 2: High binning (slower rendering, higher detail)</span>
 
-<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 
 <span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">num_x_bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">num_y_bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
 </pre></div>
@@ -3327,7 +3335,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example 3: No bin peaks</span>
 
-<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 
 <span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bin_peaks</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
 </pre></div>
@@ -3383,7 +3391,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;peakmap&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;mz&#39;</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'peakmap'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'mz'</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 
 <span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">add_marginals</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
 </pre></div>
@@ -3790,7 +3798,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -4188,7 +4196,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_bokeh&#39;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;RT&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;inty&#39;</span><span class="p">,</span> <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exp_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_bokeh'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'rt'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">,</span> <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -4589,26 +4597,26 @@ var element = document.currentScript.previousSibling.previousSibling;
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="c1"># Define the URL and file name</span>
-<span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/MannLabs/alphatims/releases/download/0.1.210317/20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d.zip&#39;</span>
-<span class="n">file_name</span> <span class="o">=</span> <span class="s1">&#39;20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d.zip&#39;</span>
-<span class="n">extract_dir</span> <span class="o">=</span> <span class="s1">&#39;./&#39;</span>  <span class="c1"># Directory to extract the contents</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://github.com/MannLabs/alphatims/releases/download/0.1.210317/20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d.zip'</span>
+<span class="n">file_name</span> <span class="o">=</span> <span class="s1">'20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d.zip'</span>
+<span class="n">extract_dir</span> <span class="o">=</span> <span class="s1">'./'</span>  <span class="c1"># Directory to extract the contents</span>
 
 <span class="c1"># Download the file</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
     <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;File </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> downloaded successfully!&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'File </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> downloaded successfully!'</span><span class="p">)</span>
 
 <span class="c1"># Unzip the file</span>
-<span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
     <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;File extracted to </span><span class="si">{</span><span class="n">extract_dir</span><span class="si">}</span><span class="s1">!&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'File extracted to </span><span class="si">{</span><span class="n">extract_dir</span><span class="si">}</span><span class="s1">!'</span><span class="p">)</span>
 
 <span class="c1"># Optionally, remove the zip file after extraction</span>
 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Zip file </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> removed.&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Zip file </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s1"> removed.'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -4627,7 +4635,7 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">alphatims.bruker</span>
-<span class="n">bruker_dia_d_folder_name</span> <span class="o">=</span> <span class="s2">&quot;./20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d&quot;</span>
+<span class="n">bruker_dia_d_folder_name</span> <span class="o">=</span> <span class="s2">"./20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm_S1-C8_1_22474.d"</span>
 <span class="n">dia_data</span> <span class="o">=</span> <span class="n">alphatims</span><span class="o">.</span><span class="n">bruker</span><span class="o">.</span><span class="n">TimsTOF</span><span class="p">(</span><span class="n">bruker_dia_d_folder_name</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -4655,10 +4663,10 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
     <span class="n">rt_tolerance</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="c1">#seconds</span>
     <span class="n">mobility_tolerance</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="c1">#1/k0</span>
 <span class="p">):</span>
-    <span class="n">precursor_mz</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">&quot;mz&quot;</span><span class="p">]</span>
-    <span class="n">precursor_mobility</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">&quot;mobility&quot;</span><span class="p">]</span>
-    <span class="n">precursor_rt</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">&quot;rt&quot;</span><span class="p">]</span>
-    <span class="n">fragment_mzs</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">&quot;fragment_mzs&quot;</span><span class="p">]</span>
+    <span class="n">precursor_mz</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">"mz"</span><span class="p">]</span>
+    <span class="n">precursor_mobility</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">"mobility"</span><span class="p">]</span>
+    <span class="n">precursor_rt</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">"rt"</span><span class="p">]</span>
+    <span class="n">fragment_mzs</span> <span class="o">=</span> <span class="n">peptide</span><span class="p">[</span><span class="s2">"fragment_mzs"</span><span class="p">]</span>
     <span class="n">rt_slice</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span>
         <span class="n">precursor_rt</span> <span class="o">-</span> <span class="n">rt_tolerance</span><span class="p">,</span>
         <span class="n">precursor_rt</span> <span class="o">+</span> <span class="n">rt_tolerance</span>
@@ -4676,11 +4684,11 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
         <span class="n">im_slice</span><span class="p">,</span>
         <span class="mi">0</span><span class="p">,</span> <span class="c1">#index 0 means that the quadrupole is not used</span>
         <span class="n">precursor_mz_slice</span><span class="p">,</span>
-        <span class="s2">&quot;raw&quot;</span>
+        <span class="s2">"raw"</span>
     <span class="p">]</span>
     <span class="n">prec_df</span> <span class="o">=</span> <span class="n">dia_data</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">(</span><span class="n">precursor_indices</span><span class="p">)</span>
-    <span class="n">prec_df</span><span class="p">[</span><span class="s1">&#39;Annotation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;prec&#39;</span>
-    <span class="c1"># print(f&quot;Info: Shape of prec - {prec_df.shape}&quot;)</span>
+    <span class="n">prec_df</span><span class="p">[</span><span class="s1">'Annotation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'prec'</span>
+    <span class="c1"># print(f"Info: Shape of prec - {prec_df.shape}")</span>
 
     <span class="n">all_dfs</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">all_dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prec_df</span><span class="p">)</span>
@@ -4694,14 +4702,14 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
             <span class="n">im_slice</span><span class="p">,</span>
             <span class="n">precursor_mz_slice</span><span class="p">,</span>
             <span class="n">fragment_mz_slice</span><span class="p">,</span>
-            <span class="s2">&quot;raw&quot;</span>
+            <span class="s2">"raw"</span>
         <span class="p">]</span>
         <span class="n">frag_df</span> <span class="o">=</span> <span class="n">dia_data</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">(</span><span class="n">fragment_indices</span><span class="p">)</span>
-        <span class="n">frag_df</span><span class="p">[</span><span class="s1">&#39;Annotation&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fragment_name</span>
+        <span class="n">frag_df</span><span class="p">[</span><span class="s1">'Annotation'</span><span class="p">]</span> <span class="o">=</span> <span class="n">fragment_name</span>
         <span class="n">all_dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frag_df</span><span class="p">)</span>
 
     <span class="n">all_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">all_dfs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">all_df</span><span class="p">[</span><span class="s1">&#39;ms_level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_df</span><span class="p">[</span><span class="s1">&#39;Annotation&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="s1">&#39;prec&#39;</span> <span class="k">else</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">all_df</span><span class="p">[</span><span class="s1">'ms_level'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_df</span><span class="p">[</span><span class="s1">'Annotation'</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="s1">'prec'</span> <span class="k">else</span> <span class="mi">2</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">all_df</span>
 <br/></pre></div>
@@ -4714,26 +4722,26 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">peptide</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;sequence&quot;</span><span class="p">:</span> <span class="s2">&quot;YNDTFWK&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mz&quot;</span><span class="p">:</span> <span class="mf">487.22439</span><span class="p">,</span>
-    <span class="s2">&quot;mobility&quot;</span><span class="p">:</span> <span class="mf">0.81</span><span class="p">,</span>
-    <span class="s2">&quot;rt&quot;</span><span class="p">:</span> <span class="mf">9.011</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="c1">#seconds</span>
-    <span class="s2">&quot;charge&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="s2">&quot;fragment_mzs&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;y7&quot;</span><span class="p">:</span> <span class="mf">973.44145</span><span class="p">,</span>
-        <span class="s2">&quot;y6&quot;</span><span class="p">:</span> <span class="mf">810.37812</span><span class="p">,</span>
-        <span class="s2">&quot;y5&quot;</span><span class="p">:</span> <span class="mf">696.33520</span><span class="p">,</span>
-        <span class="s2">&quot;y4&quot;</span><span class="p">:</span> <span class="mf">581.30825</span><span class="p">,</span>
-        <span class="s2">&quot;y3&quot;</span><span class="p">:</span> <span class="mf">480.26057</span><span class="p">,</span>
-        <span class="s2">&quot;y2&quot;</span><span class="p">:</span> <span class="mf">333.19216</span><span class="p">,</span>
-        <span class="s2">&quot;y1&quot;</span><span class="p">:</span> <span class="mf">147.11285</span><span class="p">,</span>
-        <span class="s2">&quot;b1&quot;</span><span class="p">:</span> <span class="mf">164.07065</span><span class="p">,</span>
-        <span class="s2">&quot;b2&quot;</span><span class="p">:</span> <span class="mf">278.11358</span><span class="p">,</span>
-        <span class="s2">&quot;b3&quot;</span><span class="p">:</span> <span class="mf">393.14052</span><span class="p">,</span>
-        <span class="s2">&quot;b4&quot;</span><span class="p">:</span> <span class="mf">494.18820</span><span class="p">,</span>
-        <span class="s2">&quot;b5&quot;</span><span class="p">:</span> <span class="mf">641.25661</span><span class="p">,</span>
-        <span class="s2">&quot;b6&quot;</span><span class="p">:</span> <span class="mf">827.33592</span><span class="p">,</span>
-        <span class="s2">&quot;b7&quot;</span><span class="p">:</span> <span class="mf">955.43089</span><span class="p">,</span>
+    <span class="s2">"sequence"</span><span class="p">:</span> <span class="s2">"YNDTFWK"</span><span class="p">,</span>
+    <span class="s2">"mz"</span><span class="p">:</span> <span class="mf">487.22439</span><span class="p">,</span>
+    <span class="s2">"mobility"</span><span class="p">:</span> <span class="mf">0.81</span><span class="p">,</span>
+    <span class="s2">"rt"</span><span class="p">:</span> <span class="mf">9.011</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="c1">#seconds</span>
+    <span class="s2">"charge"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"fragment_mzs"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"y7"</span><span class="p">:</span> <span class="mf">973.44145</span><span class="p">,</span>
+        <span class="s2">"y6"</span><span class="p">:</span> <span class="mf">810.37812</span><span class="p">,</span>
+        <span class="s2">"y5"</span><span class="p">:</span> <span class="mf">696.33520</span><span class="p">,</span>
+        <span class="s2">"y4"</span><span class="p">:</span> <span class="mf">581.30825</span><span class="p">,</span>
+        <span class="s2">"y3"</span><span class="p">:</span> <span class="mf">480.26057</span><span class="p">,</span>
+        <span class="s2">"y2"</span><span class="p">:</span> <span class="mf">333.19216</span><span class="p">,</span>
+        <span class="s2">"y1"</span><span class="p">:</span> <span class="mf">147.11285</span><span class="p">,</span>
+        <span class="s2">"b1"</span><span class="p">:</span> <span class="mf">164.07065</span><span class="p">,</span>
+        <span class="s2">"b2"</span><span class="p">:</span> <span class="mf">278.11358</span><span class="p">,</span>
+        <span class="s2">"b3"</span><span class="p">:</span> <span class="mf">393.14052</span><span class="p">,</span>
+        <span class="s2">"b4"</span><span class="p">:</span> <span class="mf">494.18820</span><span class="p">,</span>
+        <span class="s2">"b5"</span><span class="p">:</span> <span class="mf">641.25661</span><span class="p">,</span>
+        <span class="s2">"b6"</span><span class="p">:</span> <span class="mf">827.33592</span><span class="p">,</span>
+        <span class="s2">"b7"</span><span class="p">:</span> <span class="mf">955.43089</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">}</span>
 <br/></pre></div>
@@ -5012,7 +5020,7 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plotting</span><span class="o">.</span><span class="n">backend</span> <span class="o">=</span> <span class="s1">&#39;ms_bokeh&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">plotting</span><span class="o">.</span><span class="n">backend</span> <span class="o">=</span> <span class="s1">'ms_bokeh'</span>
 </pre></div>
 </div>
 </div>
@@ -5025,14 +5033,14 @@ Zip file 20201207_tims03_Evo03_PS_SA_HeLa_200ng_EvoSep_prot_high_speed_21min_8cm
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;rt_values&#39;</span><span class="p">,</span>
-            <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity_values&#39;</span><span class="p">,</span>
-            <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span>
-            <span class="n">by</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">,</span> <span class="c1"># each annotation as separate chromatogram</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'rt_values'</span><span class="p">,</span>
+            <span class="n">y</span><span class="o">=</span><span class="s1">'intensity_values'</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span>
+            <span class="n">by</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">,</span> <span class="c1"># each annotation as separate chromatogram</span>
             <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
-            <span class="n">legend_config</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">),</span>
-            <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Extracted Chromatogram for YNDTFWK_2&quot;</span><span class="p">,</span>
+            <span class="n">legend_config</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">),</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"Extracted Chromatogram for YNDTFWK_2"</span><span class="p">,</span>
             <span class="n">title_font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -5422,18 +5430,18 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annotation_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">leftWidth</span><span class="o">=</span><span class="p">[</span><span class="mf">594.40</span><span class="p">],</span> <span class="n">rightWidth</span><span class="o">=</span><span class="p">[</span><span class="mi">605</span><span class="p">]))</span>
 
 <span class="c1"># filter df across rt</span>
-<span class="n">dia_df_small</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">&#39;rt_values&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">700</span><span class="p">)]</span>
+<span class="n">dia_df_small</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">'rt_values'</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">700</span><span class="p">)]</span>
 
-<span class="n">dia_df_small</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;rt_values&#39;</span><span class="p">,</span>
-            <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity_values&#39;</span><span class="p">,</span>
-            <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span>
-            <span class="n">by</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">,</span> <span class="c1"># each annotation as separate chromatogram</span>
+<span class="n">dia_df_small</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'rt_values'</span><span class="p">,</span>
+            <span class="n">y</span><span class="o">=</span><span class="s1">'intensity_values'</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span>
+            <span class="n">by</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">,</span> <span class="c1"># each annotation as separate chromatogram</span>
             <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">annotation_data</span><span class="o">=</span><span class="n">annotation_data</span><span class="p">,</span>
             <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
             <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
-            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">),</span>
-            <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Extracted Chromatogram for YNDTFWK_2&quot;</span><span class="p">,</span>
+            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">),</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"Extracted Chromatogram for YNDTFWK_2"</span><span class="p">,</span>
             <span class="n">title_font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -5823,18 +5831,18 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">annotation_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">leftWidth</span><span class="o">=</span><span class="p">[</span><span class="mf">594.40</span><span class="p">],</span> <span class="n">rightWidth</span><span class="o">=</span><span class="p">[</span><span class="mi">605</span><span class="p">]))</span>
 
 <span class="c1"># filter df across rt</span>
-<span class="n">dia_df_small</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">&#39;rt_values&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">700</span><span class="p">)]</span>
+<span class="n">dia_df_small</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">'rt_values'</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">700</span><span class="p">)]</span>
 
-<span class="n">dia_df_small</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;rt_values&#39;</span><span class="p">,</span>
-            <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity_values&#39;</span><span class="p">,</span>
-            <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span>
-            <span class="n">by</span><span class="o">=</span><span class="s1">&#39;ms_level&#39;</span><span class="p">,</span> <span class="c1"># each ms_level as a separate chromatogram</span>
+<span class="n">dia_df_small</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'rt_values'</span><span class="p">,</span>
+            <span class="n">y</span><span class="o">=</span><span class="s1">'intensity_values'</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span>
+            <span class="n">by</span><span class="o">=</span><span class="s1">'ms_level'</span><span class="p">,</span> <span class="c1"># each ms_level as a separate chromatogram</span>
             <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">annotation_data</span><span class="o">=</span><span class="n">annotation_data</span><span class="p">,</span>
             <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
             <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
-            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">),</span>
-            <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Extracted Chromatogram for YNDTFWK_2&quot;</span><span class="p">,</span>
+            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">),</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"Extracted Chromatogram for YNDTFWK_2"</span><span class="p">,</span>
             <span class="n">title_font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -6224,10 +6232,10 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">group_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ms_level&#39;</span><span class="p">,</span> <span class="s1">&#39;Annotation&#39;</span><span class="p">,</span> <span class="s1">&#39;mobility_values&#39;</span><span class="p">]</span>
-<span class="n">integrate_col</span> <span class="o">=</span> <span class="s1">&#39;intensity_values&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">group_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'ms_level'</span><span class="p">,</span> <span class="s1">'Annotation'</span><span class="p">,</span> <span class="s1">'mobility_values'</span><span class="p">]</span>
+<span class="n">integrate_col</span> <span class="o">=</span> <span class="s1">'intensity_values'</span>
 <span class="n">dia_xim_df</span> <span class="o">=</span> <span class="n">dia_df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-                <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">&quot;biufc&quot;</span> <span class="k">else</span> <span class="n">x</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+                <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"biufc"</span> <span class="k">else</span> <span class="n">x</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
             <span class="p">)</span> \
             <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">group_cols</span><span class="p">)[</span><span class="n">integrate_col</span><span class="p">]</span> \
             <span class="o">.</span><span class="n">sum</span><span class="p">()</span> \
@@ -6239,11 +6247,11 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;mobility_values&#39;</span><span class="p">,</span>
-                  <span class="n">y</span><span class="o">=</span><span class="s1">&#39;intensity_values&#39;</span><span class="p">,</span>
-                  <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;mobilogram&#39;</span><span class="p">,</span>
-                  <span class="n">by</span><span class="o">=</span><span class="s1">&#39;Annotation&#39;</span><span class="p">,</span>
-                  <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Extracted Spectrum for YNDTFWK_2&quot;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'mobility_values'</span><span class="p">,</span>
+                  <span class="n">y</span><span class="o">=</span><span class="s1">'intensity_values'</span><span class="p">,</span>
+                  <span class="n">kind</span><span class="o">=</span><span class="s1">'mobilogram'</span><span class="p">,</span>
+                  <span class="n">by</span><span class="o">=</span><span class="s1">'Annotation'</span><span class="p">,</span>
+                  <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Extracted Spectrum for YNDTFWK_2"</span><span class="p">,</span>
                   <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
                   <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="c1"># Remove the grid</span>
                   <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span>
@@ -6636,17 +6644,17 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;mz_values&quot;</span><span class="p">,</span>
-            <span class="n">y</span><span class="o">=</span><span class="s2">&quot;intensity_values&quot;</span><span class="p">,</span>
-            <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;spectrum&quot;</span><span class="p">,</span>
-            <span class="n">by</span><span class="o">=</span><span class="s2">&quot;Annotation&quot;</span><span class="p">,</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Extracted Spectrum for YNDTFWK_2&quot;</span><span class="p">,</span>
-            <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_matplotlib&#39;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"mz_values"</span><span class="p">,</span>
+            <span class="n">y</span><span class="o">=</span><span class="s2">"intensity_values"</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"spectrum"</span><span class="p">,</span>
+            <span class="n">by</span><span class="o">=</span><span class="s2">"Annotation"</span><span class="p">,</span>
+            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Extracted Spectrum for YNDTFWK_2"</span><span class="p">,</span>
+            <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_matplotlib'</span><span class="p">,</span>
             <span class="n">aggregate_duplicates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
             <span class="n">annotate_top_n_peaks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
             <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="c1"># Remove the grid</span>
-            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;Trace&#39;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span><span class="mf">0.5</span><span class="p">)))</span>
+            <span class="n">legend_config</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Trace'</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span><span class="mf">0.5</span><span class="p">)))</span>
 </pre></div>
 </div>
 </div>
@@ -6665,7 +6673,7 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">&#39;Annotation&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;prec&#39;</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span> <span class="o">=</span> <span class="n">dia_df</span><span class="p">[</span><span class="n">dia_df</span><span class="p">[</span><span class="s1">'Annotation'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'prec'</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -6673,12 +6681,12 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;rt_values&quot;</span><span class="p">,</span>
-               <span class="n">y</span><span class="o">=</span><span class="s2">&quot;mobility_values&quot;</span><span class="p">,</span>
-               <span class="n">z</span><span class="o">=</span><span class="s2">&quot;intensity_values&quot;</span><span class="p">,</span>
-               <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;peakmap&quot;</span><span class="p">,</span>
-               <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Retention Time [sec]&quot;</span><span class="p">,</span>
-               <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Ion Mobility&quot;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"rt_values"</span><span class="p">,</span>
+               <span class="n">y</span><span class="o">=</span><span class="s2">"mobility_values"</span><span class="p">,</span>
+               <span class="n">z</span><span class="o">=</span><span class="s2">"intensity_values"</span><span class="p">,</span>
+               <span class="n">kind</span><span class="o">=</span><span class="s2">"peakmap"</span><span class="p">,</span>
+               <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Retention Time [sec]"</span><span class="p">,</span>
+               <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Ion Mobility"</span><span class="p">,</span>
                <span class="n">height</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span>
                <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
                <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -7077,17 +7085,17 @@ var element = document.currentScript.previousSibling.previousSibling;
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;rt_values&quot;</span><span class="p">,</span>
-               <span class="n">y</span><span class="o">=</span><span class="s2">&quot;mobility_values&quot;</span><span class="p">,</span>
-               <span class="n">z</span><span class="o">=</span><span class="s2">&quot;intensity_values&quot;</span><span class="p">,</span>
-               <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;peakmap&quot;</span><span class="p">,</span>
-               <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Retention Time [sec]&quot;</span><span class="p">,</span>
-               <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Ion Mobility&quot;</span><span class="p">,</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dia_df_prec</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"rt_values"</span><span class="p">,</span>
+               <span class="n">y</span><span class="o">=</span><span class="s2">"mobility_values"</span><span class="p">,</span>
+               <span class="n">z</span><span class="o">=</span><span class="s2">"intensity_values"</span><span class="p">,</span>
+               <span class="n">kind</span><span class="o">=</span><span class="s2">"peakmap"</span><span class="p">,</span>
+               <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Retention Time [sec]"</span><span class="p">,</span>
+               <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Ion Mobility"</span><span class="p">,</span>
                <span class="n">add_marginals</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                <span class="n">width</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span>
-               <span class="n">backend</span><span class="o">=</span><span class="s1">&#39;ms_matplotlib&#39;</span><span class="p">,</span>
-               <span class="n">y_kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span> <span class="c1"># specify on x marginal axis to plot as a chromatogram rather than a spectrum</span>
-               <span class="n">x_kind</span><span class="o">=</span><span class="s1">&#39;chromatogram&#39;</span><span class="p">,</span> <span class="c1"># specify on x marginal axis to plot as a chromatogram rather than a spectrum</span>
+               <span class="n">backend</span><span class="o">=</span><span class="s1">'ms_matplotlib'</span><span class="p">,</span>
+               <span class="n">y_kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span> <span class="c1"># specify on x marginal axis to plot as a chromatogram rather than a spectrum</span>
+               <span class="n">x_kind</span><span class="o">=</span><span class="s1">'chromatogram'</span><span class="p">,</span> <span class="c1"># specify on x marginal axis to plot as a chromatogram rather than a spectrum</span>
                <span class="n">grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7147,7 +7155,7 @@ var element = document.currentScript.previousSibling.previousSibling;
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -7157,8 +7165,8 @@ var element = document.currentScript.previousSibling.previousSibling;
     class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Tutorial-Requirements:">Tutorial Requirements:</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Overview">Overview</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#The-plot()-Method">The <code class="docutils literal notranslate"><span class="pre">plot()</span></code> Method</a><ul class="nav section-nav flex-column">
@@ -7233,13 +7241,13 @@ var element = document.currentScript.previousSibling.previousSibling;
 </div>
 
   <div class="sidebar-secondary-item">
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/Getting Started.ipynb.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div></div>
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/Getting Started.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
 
 </div></div>
               
@@ -7254,8 +7262,8 @@ var element = document.currentScript.previousSibling.previousSibling;
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -7275,8 +7283,7 @@ var element = document.currentScript.previousSibling.previousSibling;
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -7289,7 +7296,7 @@ var element = document.currentScript.previousSibling.previousSibling;
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
