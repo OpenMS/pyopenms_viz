@@ -81,6 +81,8 @@ class ColorGenerator:
         else:
             if isinstance(colormap, str):
                 if colormap.lower() == "grayscale":
+                    if n is None:
+                        n = len(self.color_blind_friendly_map)
                     colors = self._get_n_grayscale_colors(n)
                 elif colormap == "Dark2" and n is not None:
                     colors = _sample_dark2(n)
