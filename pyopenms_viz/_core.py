@@ -620,7 +620,8 @@ class ChromatogramPlot(BaseMSPlot, ABC):
             self.manual_boundary_renderer = self._add_bounding_vertical_drawer()
 
         if self.annotation_data is not None:
-            self._add_peak_boundaries(self.annotation_data)
+            # copy because the apexIntensity column is added to it
+            self._add_peak_boundaries(self.annotation_data.copy())
 
     def _add_peak_boundaries(self, annotation_data):
         """
@@ -640,11 +641,13 @@ class ChromatogramPlot(BaseMSPlot, ABC):
         """
         Compute the apex intensity of the peak group based on the peak boundaries
         """
-        for idx, feature in annotation_data.iterrows():
-            annotation_data.loc[idx, "apexIntensity"] = self.data.loc[
-                self.data[self.x].between(feature["leftWidth"], feature["rightWidth"]),
-                self.y,
-            ].max()
+        # assign the whole column at once, an existing column can have another dtype
+        annotation_data["apexIntensity"] = [
+            self.data.loc[self.data[self.x].between(left, right), self.y].max()
+            for left, right in zip(
+                annotation_data["leftWidth"], annotation_data["rightWidth"]
+            )
+        ]
 
 
 class MobilogramPlot(ChromatogramPlot, ABC):
