@@ -53,6 +53,24 @@ def test_chromatogram_with_annotation(
 
     assert snapshot == out
 
+def test_chromatogram_annotation_data_unchanged(chromatogram_data):
+    # apexIntensity is an integer column here, but the computed intensities are floats
+    features = pd.DataFrame(
+        {"leftWidth": [6235, 6260], "rightWidth": [6250, 6270], "apexIntensity": [0, 0]}
+    )
+    expected = features.copy()
+
+    chromatogram_data.plot(
+        x="rt",
+        y="int",
+        kind="chromatogram",
+        annotation_data=features,
+        show_plot=False,
+    )
+
+    pd.testing.assert_frame_equal(features, expected)
+
+
 # New tests for plot_chromatogram function
 def test_plot_chromatogram_basic(chromatogram_data):
     pytest.importorskip("matplotlib")
