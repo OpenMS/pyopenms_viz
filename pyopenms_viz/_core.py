@@ -562,6 +562,8 @@ class BaseMSPlot(BasePlot, ABC):
 
 class ChromatogramPlot(BaseMSPlot, ABC):
     _config: ChromatogramConfig = None
+    # name of the x-axis values in the tooltips
+    _x_tooltip_label = "retention time"
 
     @property
     def _kind(self):
@@ -602,7 +604,7 @@ class ChromatogramPlot(BaseMSPlot, ABC):
         """
         Create the plot
         """
-        tooltip_entries = {"retention time": self.x, "intensity": self.y}
+        tooltip_entries = {self._x_tooltip_label: self.x, "intensity": self.y}
         if "Annotation" in self.data.columns:
             tooltip_entries["annotation"] = "Annotation"
         if "product_mz" in self.data.columns:
@@ -648,6 +650,8 @@ class ChromatogramPlot(BaseMSPlot, ABC):
 
 
 class MobilogramPlot(ChromatogramPlot, ABC):
+    _x_tooltip_label = "ion mobility"
+
     @property
     def _kind(self):
         return "mobilogram"
